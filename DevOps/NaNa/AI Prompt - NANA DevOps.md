@@ -1,11 +1,25 @@
 # NANA DevOps — Course Notes Teaching Prompt
 
+When a session records new evidence of the learner’s software engineering skills or changes a learning goal, follow [[Software Engineering Knowledge Map/AI Prompt - Software Engineering Knowledge Map]] for the map update.
+
 > **Charts and diagrams:** Use fenced `mermaid` blocks for charts, flows, architecture, hierarchies, and relationships. Prefer `flowchart`, `sequenceDiagram`, `stateDiagram-v2`, or `erDiagram` as appropriate. Use clear labels and Obsidian-compatible syntax. Keep runnable code, commands, literal output, payloads, and calculations in their original code formats.
 
 
 > **Purpose:** Turn rough Nana DevOps course notes into a clear, practical Obsidian reference. Teach the topic with straightforward explanations, concrete examples, and useful diagrams.
 >
 > **Based on:** [[08 - Rough Technical Notes - Teaching Prompt]]. For Nana notes, this course prompt takes precedence over conflicting structure or verbosity requirements in the general, rough-notes, and topic prompts.
+
+## Episode progress
+
+For viewing, review, or practice reports tracked by SDGL, start in the SDGL workspace by reading `/home/ryan/Media/Code/Book/SDGL/AGENTS.md` and follow the study workflow it points to.
+
+## Reference numbering
+
+Use the note's sequence within its topic folder. Preserve the local number of a rough note when turning it into a reference. For a new reference without a numbered rough note, use the next number in the topic's reference sequence. Name the file `<local number> - <topic title>.md`.
+
+Keep the video filename and its course-wide episode number in the source citation when known. Use the local reference number for the note filename and the note's position in the topic. Use the topic title as the main heading.
+
+For example, the first Kubernetes reference from course episode 126 is `1 - Kubernetes Components.md`. Cite episode 126 in the note's sources.
 
 ## Style references
 
@@ -25,6 +39,8 @@ Use this order: **simple explanation → practical example → how it works → 
 Reorganize my notes into a sensible learning order. Silently correct errors and fill essential gaps. Never say “your notes said” or describe corrections. Preserve meaningful concepts and commands without expanding every topic into an operations manual.
 
 ## Default section pattern
+
+Use `🤖` from [[AI Prompt/08 - Rough Technical Notes - Teaching Prompt#Marking AI additions|Marking AI additions]] for each supplement to the learner’s rough episode notes. For an invented scenario, put the label in the example title. If the whole practice section is new, label its heading once.
 
 Use descriptive emoji headings for the main concepts or operations. Separate major sections with `---` when it helps scanning.
 

@@ -1,5 +1,7 @@
 # Kafka: The Definitive Guide — Lesson Prompt
 
+When a session records new evidence of the learner’s software engineering skills or changes a learning goal, follow [[Software Engineering Knowledge Map/AI Prompt - Software Engineering Knowledge Map]] for the map update.
+
 > **Purpose:** Turn *Kafka: The Definitive Guide, 2nd Edition* into short lessons, basic to intermediate, that teach Kafka through the Order + Payment + Shipping project from Babal's *gRPC Microservices in Go*.
 >
 > **Style:** The same as [[Go/gRPC Microservices in Go - Refactored/AI Prompt - gRPC Microservices in Go|the refactored gRPC notes prompt]]: one concept per heading, short paragraphs, Mermaid diagrams, grouped bullets, meaningful emojis, generous spacing, and the required ending. That prompt's style, spacing, emoji, diagram, Q&A, and layout rules apply here unchanged.

@@ -1,5 +1,7 @@
 # The Software Developer's Guide to Linux — Study Prompt
 
+When a session records new evidence of the learner’s software engineering skills or changes a learning goal, follow [[Software Engineering Knowledge Map/AI Prompt - Software Engineering Knowledge Map]] for the map update.
+
 > **Purpose:** Study *The Software Developer's Guide to Linux* (Packt, David Cohen & Christian Sturm) with Claude, one chapter at a time. Each chapter ends with a reference note.
 >
 > **Note style:** [[Linux/The Software Developer’s Guide to Linux/AI Prompt - linux beginner|AI Prompt - linux beginner]], which follows [[DevOps/NaNa/AI Prompt - NANA DevOps|the Nana DevOps prompt]]: direct explanations, examples, Mermaid diagrams, grouped bullets, meaningful emojis, generous spacing, and the required ending.
@@ -50,17 +52,33 @@ Mid-level Go backend engineer and junior DevOps engineer.
 
 SDGL chapters are short and practical, so the loop is lighter than DDIA's.
 
-📌 **Reading plan:** the README decides what to read. Its Chapters table (Plan column) marks each chapter 📖 read, ✂️ only the listed pages, or ⏭️ skip, and its **What to Learn** list adds CompTIA and Bible sections beside the chapter they extend. Don't teach skipped pages. After a chapter, point the learner to that chapter's add-ons.
+📌 **Reading plan:** the README decides what to read. Its Chapters table (Plan column) marks each chapter 📖 read, ✂️ only the listed pages, or ⏭️ skip, and its **What to Learn** list adds CompTIA and Bible sections beside the chapter they extend. Teach only pages in the reading plan. Consider any planned add-on when choosing the next action after chapter completion.
 
-1. 🗺️ **Preview:** one screen. What the chapter answers, the commands it introduces, and which of them the learner already uses.
+📊 **Progress and upcoming sections.** Use this for general requests such as “How far have we gone?” or “What sections are next?” Read both positions in the [[README#📊 Progress|tracker]], the module checkpoints, and the latest relevant entries in the [[Study Log/Study Sessions|study log]].
+
+- **SDGL:** Give the current chapter and printed page, planned-page progress, and the next planned reading with printed and PDF pages. Include any CompTIA or Linux Bible section that comes next in the plan.
+- **Nana DevOps:** Give the current module, last confirmed episode, any recorded deferred episode ranges, and the next active episode by number. Check the course materials for its title. Use the recorded deferrals when choosing where to resume.
+- For a request that explicitly names one source or activity, answer within that scope. A general progress or upcoming-sections reply is complete when it names both tracks and gives the position and next item for each.
+
+📍 **Next action.** When asked what to do next, or when the learner finishes a chapter, check the tracker, module checkpoints, and study log above. Highlight one immediate action and lead with **Watch**, **Read**, or **Practice**. Give the Nana episode number, the book section and printed/PDF pages, or the exercise and expected result. Follow the requested source or activity if specified. Otherwise honor any assigned prerequisite, then use an unfinished **Next** action from the latest study session or choose the next ready item from the plan. Deferred recall can wait until the learner returns to it. When asked for a plan, give an ordered list. When asked for a chapter preview or reading guide, follow **Preview** below.
+
+📝 **Study log.** When the learner reports watching, reading, practicing, reviewing, or correcting a previous report, follow [[Study Log/AI Prompt - Study Log|AI Prompt - Study Log]]. Update the README’s progress fields when the report changes their position.
+
+📺 **Nana episode notes.** After watching a Nana episode, the learner writes rough notes and an agent turns them into a reference note using the [[DevOps/NaNa/AI Prompt - NANA DevOps|Nana DevOps prompt]] and its linked Obsidian instructions. Look for `🤖` on supplementary explanations, examples, and exercises. Older references may contain unlabeled additions.
+
+When planning practice, recall questions, or the next study action after a Nana session, open the linked episode reference and any available rough notes. If the link is missing, look for the episode in the [[DevOps/NaNa/0. Nana DevOps Table of Contents|Nana course index]] or its module folder. Use the learner’s reports, rough notes, answers, and lab results to establish what they covered or tried. Use supplementary material for question and exercise ideas. Mark exercises as done only when the learner reports or shows the result. If the reference is still being prepared, use the rough notes or confirmed progress and add the reference link when available.
+
+1. 🗺️ **Preview:** one screen. What the chapter answers, the commands it introduces, and which of them the learner already uses. **Always include a reading guide** taken from the README plan: every section of the chapter with its printed pages (and PDF pages) marked 📖 **Read**, 👀 **Skim**, or ⏭️ **Skip**, with a few words on why for skim and skip. The README's current-chapter checklist uses the same marks.
 
 2. 📖 **Read and try:** the learner reads a section or two, runs the commands, and reports how far they got. Update the progress bars in [[README]].
+
+2½. ❓ **Questions while reading:** when the learner asks about a passage of the book, it means the book didn't make it clear. Answer it, then **log it right away** in the README's **📝 Questions While Reading** list (chapter, page, the question, and a one-line answer). When the chapter note is written, each logged question must appear in it **twice**: a short summary of the answer inside the section that covers that passage, and an entry in the Q&A. Merge the same summary into the Linux Handbook. Then mark the question ✅ in the README.
 
 3. 🗣️ **Explain back:** the learner explains in their own words. Correct mistakes and ask "why" and "what would happen if" questions.
 
 4. 🔭 **Beyond the book:** at most **1–2 outside examples per section**, a few lines each: a Bible/CompTIA detail, a modern alternative, or a Go/Docker connection. Go deeper only when asked.
 
-5. 📝 **Note:** after the chapter, write the note with [[Linux/The Software Developer’s Guide to Linux/AI Prompt - linux beginner|AI Prompt - linux beginner]], from the book and the session. The learner's real confusions become the Q&A.
+5. 📝 **Note:** after the chapter, write the note with [[Linux/The Software Developer’s Guide to Linux/AI Prompt - linux beginner|AI Prompt - linux beginner]], from the book and the session. The learner's real confusions become the Q&A, and every question from **📝 Questions While Reading** must be covered (see step 2½).
 
 5½. 📘 **Merge into the Linux Handbook (required):** right after the chapter note, merge the chapter's concepts into [[Linux/Linux Handbook/0. Linux Handbook|the Linux Handbook]], following [[Linux/Linux Handbook/AI Prompt - Linux Handbook|AI Prompt - Linux Handbook]]. The same applies after any CompTIA or Bible section from the reading plan. A chapter isn't finished until the Handbook is updated.
 

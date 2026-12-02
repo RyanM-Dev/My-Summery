@@ -6,6 +6,8 @@ Read and follow `/home/ryan/.codex/RTK.md`.
 
 Before producing study notes, read the shared general and teaching prompts in `AI Prompt/`. Topic, course, and project prompts live in the directory they govern, named `AI Prompt - {topic or project}.md`. Always look in the target note's directory first, then walk through its parent directories up to the vault root to find applicable prompts. Read both the local project prompt and relevant parent topic or course prompts; the most specific prompt takes precedence when instructions conflict. Do not assume project prompts are stored centrally in `AI Prompt/`.
 
+When writing, merging, or using notes to plan study, follow **Marking AI additions** in `AI Prompt/00 - General Study Guide Prompt.md`. The visible label `🤖` identifies supplementary material. Use the learner’s reports, rough notes, and study record to establish what they saw, read, or practiced.
+
 When creating or moving a project prompt, keep it beside that project's notes and update links to its actual location. Keep only shared prompts in `AI Prompt/`; avoid duplicate prompt copies or redirect-only prompt files. If a directory has no local prompt, use applicable parent and shared prompts rather than inventing project-specific instructions.
 
 **Linux Handbook (unified Linux notes):** `Linux/Linux Handbook/` merges every Linux concept the user has studied, from any source, into one beginner-to-advanced reference. Whenever you write or update a note that teaches Linux concepts (SDGL chapters, Nana Linux or DevOps lessons that teach Linux, Server Administration notes, book sections), also merge those concepts into the Handbook, following `Linux/Linux Handbook/AI Prompt - Linux Handbook.md`.
@@ -29,3 +31,7 @@ Group database notes under `DB/` (currently `Postgresql/`, `Mysql/`, and `MongoD
 ## Vault naming convention
 
 Use spaces between words in note filenames and folder names. Keep ` - ` as a separator between lesson numbers and titles or other distinct title parts. Preserve technical names such as `go-cmp`, hidden configuration names, and `.OLD-` archive markers. When renaming files or folders, update affected Obsidian links, prompt paths, and saved application references.
+
+## Software engineering knowledge map
+
+When a session records new evidence of the learner’s software engineering skills or changes a learning goal, follow [[Software Engineering Knowledge Map/AI Prompt - Software Engineering Knowledge Map]] for the map update. Apply this rule to new study directories as well.

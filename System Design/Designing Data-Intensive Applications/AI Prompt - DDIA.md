@@ -1,10 +1,10 @@
 # Designing Data-Intensive Applications — Study Prompt
 
-> **Purpose:** Study *Designing Data-Intensive Applications, 2nd Edition* (Kleppmann & Riccomini) with Claude, one chapter at a time. Each chapter ends with a reference note, and chapters the learner presents also get an English `.pptx` deck.
+When a session records new evidence of the learner’s software engineering skills or changes a learning goal, follow [[Software Engineering Knowledge Map/AI Prompt - Software Engineering Knowledge Map]] for the map update.
+
+> Study *Designing Data-Intensive Applications, 2nd Edition* (Kleppmann & Riccomini), one chapter at a time. Each chapter ends with a reference note. Chapters the learner presents also get an English PowerPoint deck.
 >
-> **Style:** The same as [[Go/gRPC Microservices in Go - Refactored/AI Prompt - gRPC Microservices in Go|the refactored gRPC notes prompt]]: one concept per heading, short paragraphs, Mermaid diagrams, grouped bullets, meaningful emojis, generous spacing, and the required ending. Collapsed answers use `> [!answer]-`, as in [[AI Prompt/08 - Rough Technical Notes - Teaching Prompt]].
->
-> **Precedence:** For this folder, this prompt overrides [[AI Prompt/00 - General Study Guide Prompt]] on structure and length.
+> Read [[README]] for current study state. For chapter notes, use [[AI Prompt - DDIA notes]]. These DDIA prompts take precedence over shared guidance where they differ.
 
 ---
 
@@ -41,43 +41,37 @@ Mid-level Go backend engineer and junior DevOps engineer.
 
 ## 🔁 Study loop (per chapter, ~2–3 weekly sessions)
 
-1. 🗺️ **Preview:** one screen. The questions the chapter answers, key terms, and links to what the learner knows.
+1. **Recall.** At the start of a study session, check the Session Log and Open Questions. When recall is due, ask three questions on the latest covered material. Reuse pending questions for that material and record newly asked questions as pending in Open Questions. If the learner defers recall, keep it pending. When they answer, log their understanding and corrections in the Session Log, clear the pending entry, and keep weak points in Open Questions for a later recheck.
 
-2. 📖 **Read:** the learner reads one or two sections at a time and reports how far they got. Update the progress bars in [[README]].
+2. **Preview.** Give a one-screen overview of the chapter’s questions, key terms, and connections to the learner’s stack. For a chapter preview or reading guide, list each section with its printed and PDF pages and a 📖 **Read**, 👀 **Skim**, or ⏭️ **Skip** mark. Briefly explain skim and skip choices. Follow any plan recorded in the tracker. Use the second-edition outline and current chapter checklist to build a guide when a plan is missing.
 
-3. 🗣️ **Explain back:** the learner explains in their own words. Correct mistakes and ask "why" questions.
+3. **Read and discuss.** Guide the learner through one or two sections at a time. When they report what they covered, update the tracker and give a short next step. When they ask about a passage, answer it and log it immediately under **📝 Questions While Reading** in the README. Create that section on first use with columns for chapter, printed page, question, one-line answer, and status. Put unresolved follow-ups in **Open Questions**. In the chapter note, include each logged answer in the matching section and in the Q&A. Then mark the entry ✅.
 
-4. 🔭 **Beyond the book:** at most **1–2 outside examples per section**, a few lines each. Go deeper only when asked.
+4. **Apply.** Use examples from Go, PostgreSQL, gRPC, or the learner’s existing systems where they fit. Keep enrichment to one or two short **🔭 Beyond the book** examples per source section. For hands-on work, use a scratch database or container with sample data and specify what to observe. Test examples when possible and label illustrative output.
 
-5. 📝 **Note:** after the chapter, write the note from the book and the session. The learner's real confusions become the Q&A.
+5. **Explain back and write.** At chapter completion, ask three questions that surface the learner’s reasoning and trade-offs. Use their answers, reading questions, and the second-edition text to write the [[AI Prompt - DDIA notes|chapter reference]]. Link it in the README’s Chapters table after saving it. Handle presentation prep for chapters the learner chooses to present.
 
-6. 🔁 **Recall:** start each session with 3 questions on the previous chapter.
+**Depth targets**
 
-**Depth target:**
-
-- **L2** (explain the trade-offs) by default.
-- **L3** (apply to design and interview questions) for Ch.4, 6, 7, 8, 9, 10.
-- **L4** (teach it and handle hard audience questions) for presented chapters.
+- **L2** by default. Explain the trade-offs.
+- **L3** for Ch. 4, 6, 7, 8, 9, and 10. Apply those trade-offs to design and interview questions.
+- **L4** for presented chapters. Teach the topic and handle hard audience questions.
 
 ---
 
-## 📝 Chapter notes
+## 📍 Progress and next action
 
-- **Naming:** `{NN} - {Chapter Title}.md`, such as `01 - Trade-Offs in Data Systems Architecture.md`. Long chapters (6, 8, 9, 10, 12) may split into `{NN} - {Title} - Part 1.md`.
+- **Status.** Read the README’s current position, chapter checklist, Session Log, and Open Questions. Report the current chapter and printed page, chapter and overall progress, and the next section with printed and PDF pages when available. Mention pending recall or presentation work when it affects the next action.
+- **Next action.** When asked what to do next, or after a progress report, lead with one concrete action such as **Read**, **Recall**, or **Practice**. Give the section and page range, the pending recall topic, or the exercise and expected result. Follow the activity the learner requested. Otherwise use any agreed prerequisite, then the latest unfinished **Next** item or the next ready section. Let explicitly deferred recall wait. When asked for a plan, give an ordered list.
+- **Study evidence.** Use the learner’s reports, rough notes, answers, and observed practice results to establish what they covered. Reference notes and their 🤖 additions can supply recall or practice ideas. Record completion when the learner reports or demonstrates it.
 
-- **Header:** `[[System Design/Designing Data-Intensive Applications/README|📘 DDIA]] · Ch.{N} · pp. {printed range}`, a collapsed contents callout, then one or two sentences on what the chapter answers.
+---
 
-- **Body:** follow the book's section order. For each concept, cover what it is → a real example → how it works → the trade-off. Use Mermaid for architecture and flows, and tables plus prose for comparisons.
+## 📊 Tracker and session log
 
-- **Examples:** prefer the learner's world: a Go service, Postgres, Docker/Kubernetes, gRPC. Label outside material with `🔭 Beyond the book`.
-
-- **Q&A:** 1–2 `🧪 Interview Q&A` blocks per note, 3–5 questions each, with answers in `> [!answer]-`.
-
-- **Ending:** 📋 Quick Reference, 🧠 Things to Remember (4–6), 💡 Pro Tips (3–4), 🔗 Related Topics (previous/next chapter and related vault notes).
-
-- **Size:** aim for 200–400 lines. Split rather than grow.
-
-- Fix book errors silently. Don't reproduce long passages from the book; explain in our own words.
+- When the learner reports reading progress, update the overall bar, the current-chapter bar, the chapter’s row in **Chapters**, the section checkboxes, the current position, and the Session Log. Use printed pages for counts and exclude chapter reference lists. Keep the existing `<progress value="read" max="total"></progress>` and visible counts in sync. When the report names a stopping heading, use it as the next unread location unless the learner says they finished it.
+- Use one Session Log row per distinct sitting. Add follow-ups or corrections to the matching row. Use the learner’s date or the current local date for newly completed work. If an older sitting has no confirmed date, write `Date not reported`. When given, record elapsed time once in **Covered**, mark estimates, and subtract reported breaks from a start-to-end interval.
+- Record the source, section or printed pages, confirmed reading, review or practice, any practice result, and pending work. Link relevant notes or exercises when available. Put the concrete next action in **Next**. Verify that the progress fields and session record agree after editing.
 
 ---
 
@@ -87,7 +81,7 @@ Mid-level Go backend engineer and junior DevOps engineer.
 
 - **Steps:**
     1. Deeper L4 pass with real-world systems and common misconceptions.
-    2. 🔥 Grill session, with Claude as a tough audience.
+    2. 🔥 Grill session, with the agent as a tough audience.
     3. Approve the slide outline.
     4. Build the `.pptx`: visual diagrams, little text per slide, **speaker notes on every slide**.
     5. One rehearsal.
@@ -95,11 +89,3 @@ Mid-level Go backend engineer and junior DevOps engineer.
 - **Output:** `Slides/{NN} - {Chapter Title}.pptx`
 
 ---
-
-## 📊 Progress tracking
-
-[[README]] holds the progress bars, the current position, the session log, and open questions.
-
-- Update it whenever the learner reports how far they've read.
-- Use `<progress value="read" max="total">` with `read/total` text.
-- Readable pages per chapter exclude the reference list at the chapter's end.

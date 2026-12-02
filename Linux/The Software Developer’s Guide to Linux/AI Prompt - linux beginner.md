@@ -1,5 +1,7 @@
 # SDGL — Chapter Reference Notes Prompt
 
+When a session records new evidence of the learner’s software engineering skills or changes a learning goal, follow [[Software Engineering Knowledge Map/AI Prompt - Software Engineering Knowledge Map]] for the map update.
+
 > **Charts and diagrams:** Use fenced `mermaid` blocks for charts, flows, architecture, hierarchies, and relationships. Prefer `flowchart`, `sequenceDiagram`, `stateDiagram-v2`, or `erDiagram` as appropriate. Use clear labels and Obsidian-compatible syntax. Keep runnable code, commands, literal output, payloads, and calculations in their original code formats.
 
 
@@ -31,7 +33,7 @@
 
 - **Page numbers:** SDGL `PDF = printed + 31`. CompTIA 6th `PDF = printed + 16`. The Linux Bible's offset changes by chapter (+19 to +36), so find its PDF page by the section heading.
 
-- **SDGL leads.** Bible and CompTIA content goes inline, beside the concept it supports, marked `🔭 Beyond the book` when it isn't in SDGL. No mandatory three-book comparison tables, no Bible/CompTIA "parts".
+- **SDGL leads.** Bible and CompTIA content goes inline, beside the concept it supports, marked `🔭 Beyond the book` when it isn't in SDGL. Add `🤖` to that label when the agent supplies the detail beyond the learner’s notes or reported reading. No mandatory three-book comparison tables, no Bible/CompTIA "parts".
 
 - **Disagreements:** when the books differ (`which` vs `command -v`, `service` vs `systemctl`), give the modern recommendation in one sentence and a small table only if the difference matters.
 

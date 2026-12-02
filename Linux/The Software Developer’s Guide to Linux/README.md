@@ -6,7 +6,7 @@
 >
 > 📘 **Unified notes:** every concept you study here is merged into the [[Linux/Linux Handbook/0. Linux Handbook|Linux Handbook]].
 >
-> 🎯 **Why this book:** Linux depth for the [[DevOps/NaNa/0. Nana DevOps Table of Contents|Nana DevOps course]]. Watched up to ep 106. Next is Kubernetes (eps 124–148); AWS is skipped for now. Read only what the [[#🧭 DevOps Linux Map|DevOps Linux Map]] lists.
+> 🎯 **Why this book:** Linux depth for the [[DevOps/NaNa/0. Nana DevOps Table of Contents|Nana DevOps course]]. See the course position below and use [[#📖 What to Learn|What to Learn]] for the planned Linux reading.
 
 > [!toc]- 📑 Contents
 >
@@ -19,42 +19,50 @@
 > - [[#🎯 What Each Nana Module Needs|🎯 What Each Nana Module Needs]]
 > - [[#⏭️ Don't Read|⏭️ Don't Read]]
 > - [[#📚 Books and Page Numbers|📚 Books and Page Numbers]]
+> - [[Study Log/Study Sessions|Study Sessions and Time]]
 > - [[#🗓️ Session Log|🗓️ Session Log]]
+> - [[#📝 Questions While Reading|📝 Questions While Reading]]
 > - [[#❓ Open Questions|❓ Open Questions]]
 
 ---
 
 ## 📊 Progress
 
-**Plan:** <progress value="49" max="174"></progress> `49 / 174 planned SDGL pages · 28%`
+**Plan:** <progress value="63" max="174"></progress> `63 / 174 planned SDGL pages · 36%`
 
-**Whole book:** `49 / 242 pages · 20%`. The plan skips 68 pages your Nana notes already cover.
+**Whole book:** `68 / 242 pages · 28%`. The plan skips 68 pages your Nana notes already cover.
 
-**📍 Current position:** Ch.5, start (p. 51)
+**📍 Linux position:** Ch.5 reading complete through p. 69. Explain-back pending. Next reading is C6 Ch.4 *Linking Files* (p. 125 [PDF 141]).
+
+**☸️ Nana course position:** Finished ep. 126 in **Module 10, Kubernetes**. Deferred after ep. 105 (*Jenkins Shared Library*): the remaining Jenkins episodes (106–108) and Module 9, AWS (109–123). See [[DevOps/NaNa/Kubernetes/1 - Kubernetes Components|Kubernetes Components]] and the [[Study Log/Study Sessions#2026-12-01 — Nana episode 126 completed|study log entry]].
 
 ---
 
 ## 📖 Current Chapter: Ch.5 Introducing Files
 
-<progress value="0" max="14"></progress> `0 / 14 planned pages` · 📖 51–53, 59–69 · skim 54–58 (not counted)
+<progress value="14" max="14"></progress> `14 / 14 planned pages` · 📖 51–53, 59–69 · 👀 skim 54–58 (not counted)
 
-- [ ] Files on Linux: the absolute basics: p. 52
-    - [ ] Plaintext files · What is a binary file?: p. 52
-    - [ ] Line endings: p. 53
-- [ ] The filesystem tree: p. 53
-- [ ] _Skim:_ Basic filesystem operations (`ls`, `cd`, `touch`, `less`, `tail`, `mv`, `cp`, `mkdir`, `rm`): pp. 54–58
-- [ ] Editing files: p. 59
-- [ ] File types: p. 60
-    - [ ] Symbolic links: p. 61
-    - [ ] Hard links · The `file` command: p. 62
-- [ ] Advanced file operations: p. 63
-    - [ ] Searching file content with `grep`: p. 63
-    - [ ] Finding files with `find`: p. 64
-    - [ ] Copying files with `rsync`: p. 65
-    - [ ] Combining `find`, `grep`, and `rsync`: p. 66
-- [ ] Advanced filesystem knowledge for the real world: p. 67
-    - [ ] FUSE: p. 68
-- [ ] Conclusion: p. 69
+**Marks:** 📖 Read · 👀 Skim · ⏭️ Skip. Page numbers are printed pages, with the PDF page in brackets.
+
+- [x] 📖 Intro and Files on Linux: the absolute basics: pp. 51–53 [PDF 82–84]
+    - [x] 📖 Plaintext files · What is a binary file?: p. 52. The execute bit, not the file's content, decides whether it can run
+    - [x] 📖 Line endings: p. 53. CRLF breaks shell scripts written on Windows
+- [x] 📖 The filesystem tree: pp. 53–54 [PDF 84–85]. FHS: where configs, logs and unit files live
+- [x] 👀 Basic filesystem operations: pp. 54–58 [PDF 85–89]. You use `ls`, `cd`, `mv`, `cp`, `mkdir` and `rm` daily. Glance only at `ls -l` columns, `less` and `tail -f`
+- [x] 👀 Editing files: p. 59 [PDF 90]. Half a page: nano, vi and vim exist, and `$EDITOR`. You know Vim already
+- [x] 📖 File types: p. 60 [PDF 91]
+    - [x] 📖 Symbolic links: p. 61. ☸️ ConfigMap updates swap a symlink
+    - [x] 📖 Hard links · The `file` command: p. 62. Inodes: names vs. data
+- [x] 📖 Advanced file operations: p. 63 [PDF 94]
+    - [x] 📖 Searching file content with `grep`: p. 63. Mostly review, but check the flags
+    - [x] 📖 Finding files with `find`: p. 64
+    - [x] 📖 Copying files with `rsync`: p. 65. Note what a trailing `/` does
+    - [x] 📖 Combining `find`, `grep`, and `rsync`: p. 66
+- [x] 📖 Advanced filesystem knowledge for the real world: p. 67 [PDF 98]. Block devices, `/dev/null`, `/dev/urandom`, `/proc`
+    - [x] 📖 FUSE: p. 68
+- [x] 📖 Conclusion: p. 69 [PDF 100]
+
+⏭️ **Nothing skipped in Ch.5.** After it: 🔭 C6 Ch.4 *Linking Files*, pp. 125–129 [PDF 141–145].
 
 ---
 
@@ -70,7 +78,7 @@ Page numbers are the book's **printed** pages; add 31 for the PDF page. Progress
 | 2 | Working with Processes | 21–36 | ✅ Done | <progress value="16" max="16"></progress> 16/16 ✅ | [[2. Working with Processes\|📝]] |
 | 3 | Service Management with systemd | 37–44 | ✅ Done | <progress value="8" max="8"></progress> 8/8 ✅ | [[3. Service Management with systemd\|📝]] |
 | 4 | Using Shell History | 45–49 | ✅ Done | <progress value="5" max="5"></progress> 5/5 ✅ | [[4. Using Shell History\|📝]] |
-| 5 | Introducing Files | 51–69 | 📖 51–53, 59–69 · skim 54–58 | <progress value="0" max="14"></progress> 0/14 | |
+| 5 | Introducing Files | 51–69 | ✅ Done | <progress value="14" max="14"></progress> 14/14 ✅ | |
 | 6 | Editing Files on the Command Line | 71–80 | ✂️ 79–80 | <progress value="0" max="2"></progress> 0/2 | |
 | 7 | Users and Groups | 81–91 | ✂️ 88–90 | <progress value="0" max="3"></progress> 0/3 | |
 | 8 | Ownership and Permissions | 93–102 | ⏭️ Skip | — | |
@@ -110,7 +118,7 @@ mindmap
       📖 Regex
     📁 Files and storage
       🟡 Filesystem tree
-      📖 Links and inodes
+      🟡 Links and inodes
       📖 Mounts, df, du
     ⚙️ Processes and services
       ✅ Processes and signals
@@ -186,12 +194,12 @@ Pages are printed pages, with the PDF page in brackets for C6 and B. ☸️ 📈
 
 📖 **Learn from the books, then 🛠️ apply.** The Server Administration notes are fix guides for your develop server, not lessons. Each 🛠️ line points to the one that puts that reading to work, once you understand the topic.
 
-### 🅰️ Stage A: Alongside Kubernetes (now)
+### 🅰️ Stage A: Linux for Kubernetes
 
 - [x] **SDGL Ch.4 Shell history** · pp. 45–49
     - `Ctrl-R`, `!!`, `!$`, `sudo !!`: faster everyday terminal work.
 
-- [ ] **SDGL Ch.5 Files** · pp. 51–53, 59–69
+- [x] **SDGL Ch.5 Files** · pp. 51–53, 59–69
     - Symlinks vs. hard links, inodes, `find`, `rsync`, FUSE.
     - ☸️ ConfigMap and Secret volumes update their files by swapping a symlink.
     - [ ] 🔭 C6 Ch.4 *Linking Files* · pp. 125–129 [PDF 141–145]: inode diagrams.
@@ -336,9 +344,9 @@ Practise in `~/sdgl-lab`, a VM or a container. Every script starts with `set -eu
 
 ## 🎯 What Each Nana Module Needs
 
-| Module | Eps | Linux it leans on | Read first |
+| Module | Eps | Linux it leans on | Linux reading and timing |
 |---|---|---|---|
-| ☸️ 10 Kubernetes | 124–148 | Signals and PID 1 ✅, systemd ✅, DNS ✅, config layers, links and mounts, UIDs, text processing, logs, HTTP and load balancing, cgroups and namespaces | Stage A |
+| ☸️ 10 Kubernetes | 124–148 | Signals and PID 1 ✅, systemd ✅, DNS ✅, config layers, links and mounts, UIDs, text processing, logs, HTTP and load balancing, cgroups and namespaces | Use Stage A for reading and practice. Complete Stage D security reading before eps. 143 and 146 |
 | ☁️ 9 AWS (later) | 109–123 | SSH key files (`chmod 400`), CIDR ✅, `~/.aws/config` and env vars, `user_data` | SDGL Ch.10, 12, 13 · B Ch.29 |
 | ☸️ 11 EKS (later) | 149–159 | `~/.kube/config` and `KUBECONFIG`, scripted pipeline steps | SDGL Ch.10, 12 |
 | 🏗️ 12 Terraform | 160–186 | `TF_VAR_*` env vars ✅, SSH keys, `user_data` scripts, provisioners over SSH | SDGL Ch.12, 13 · B Ch.29 |
@@ -382,6 +390,26 @@ The old `CompTIA Linux+ Guide to Linux Certification ( PDFDrive ).pdf` is the 4t
 | 2 | 2026-11-17 | Read Ch.3. Side trip: why an Alpine container has no OpenRC (tini as PID 1, host process tree, shim re-parenting). Wrote the Ch.3 note | Recall on Ch.3, then Ch.4 preview and read from p. 45 |
 | 3 | 2026-11-17 | Planned the reading against the Nana course. Compared SDGL with the Nana Linux notes, Linux Bible 11th ed. and CompTIA 6th ed. Added the DevOps Linux Map, reading path and scripting track. You have studied Server Administration notes 1–3; you no longer remember the Abedini notes, so they count as unknown | Recall on Ch.3, then Ch.4 preview and read from p. 45 |
 | 4 | 2026-11-18 | Ch.3 recall done (answered on 2026-11-17, right after finishing Ch.3): reload vs. restart, enable vs. start (`--now`), PID 1 on the host (systemd) vs. in a container (docker-init). Ch.4 previewed. Side trip: created `~/.vimrc` with `set clipboard=unnamedplus`. Q while reading: is leaving space-prefixed commands out of history a security hole? (No: history is a convenience, not an audit log; auditing is auditd, sudo logs, remote logging. Goes in the Ch.4 note Q&A). Finished reading Ch.4 (pp. 45–49). Explain-back: right on `sudo !!` and the two history limits. Corrected: SSH starts a login shell (`~/.bash_profile`/`~/.profile`); zsh uses `SAVEHIST`, not `HISTFILESIZE`; the "mysterious" `cd /var/log` was `hist_verify` from oh-my-zsh. Wrote the Ch.4 note and merged it into Handbook note 6 | Recall on Ch.4, then Ch.5 preview and read from p. 51 |
+| 5 | 2026-11-18 | Ch.4 recall done. Right: leading space keeps a command out of the file but ⬆️ still recalls it; `Ctrl-R` to find old commands; `cd !$`. Corrected: the setting is `HISTCONTROL=ignorespace` (Bash) / `hist_ignore_space` (zsh); a leaked key must be **rotated**, not just deleted from history; `!mkdir` reruns the last `mkdir…` command; `!` expands after Enter, before the command runs. Ch.5 previewed | Read Ch.5 from p. 51 |
+| 6 | 2026-11-18 | Read Ch.5 pp. 51–54: text vs. binary files, line endings, the filesystem tree. Questions (logged in Questions While Reading): CRLF line endings; what each FHS directory is for (book errors: `/var/lib` is app state, not libraries; `/var/lib/systemd` is state, not config); why `ls /dev` showed no `sda` (NVMe naming, `lsblk`) and why `grep nvme*` failed (zsh glob expansion, quote patterns). Added rules: Read/Skim/Skip guide in every preview; in-book questions go into the notes | 👀 Skim pp. 54–58, then 📖 read from p. 59 (Editing files, then links) |
+| 7 | 2026-11-19 | Skimmed pp. 54–59, read p. 60 (file types). Questions (logged): trying a block special file (`ls -l` `b`, major/minor, `Permission denied` as `ryan`, zero bytes at the start of ext4, `file -s`, loop-device lab); trying a symlink (book's `versions/latest` example is broken: relative targets resolve from the link's directory; `ln -sfn` release pattern). Recall on pp. 51–54 asked, not answered yet | Recall on pp. 51–54, then 📖 read from p. 61 (Symbolic links) |
+| 8 | 2026-12-01 | Finished Ch.5 through p. 69. Chapter review questions recorded in Open Questions | Explain back Ch.5, then write the chapter note and merge it into the Handbook. Next reading is C6 Ch.4 Linking Files, pp. 125–129 [PDF 141–145] |
+
+---
+
+## 📝 Questions While Reading
+
+Questions you asked about the book's text. Each one goes into the chapter note (in its section and in the Q&A) and into the Handbook. Then it's ticked.
+
+| ✓ | Ch. | Page | Question | Short answer |
+|---|---|---|---|---|
+| ✅ | 4 | 47 | Isn't skipping space-prefixed commands a security hole? | No. History is a convenience file you own, not an audit log. Auditing is `sudo` logs, `auditd`, remote logs |
+| ⬜ | 5 | 53 | What does the line-endings passage mean? | Linux ends lines with LF (`\n`), Windows with CRLF (`\r\n`). The extra `\r` breaks scripts (`/bin/bash^M: bad interpreter`), Docker entrypoints and `.env` values. Detect with `file`/`cat -A`, fix with `dos2unix` or `sed -i 's/\r$//'`, prevent with `.gitattributes` `eol=lf` |
+| ⬜ | 5 | 53–54 | The FHS directory list is too short: what is each directory for? | `/etc` = config (text, edited by admins) · `/bin` `/sbin` = symlinks to `/usr/bin` `/usr/sbin` on modern Ubuntu · `/usr/bin` = apt-installed programs, `/usr/local/bin` = programs you install by hand, `/opt` = self-contained apps · `/var/log` = logs, `/var/lib` = apps' persistent **state** (Docker, Postgres, apt), not libraries (book error) · `/var/lib/systemd` = systemd **state** (timer stamps), not config (book error); config is `/etc/systemd`, package units in `/usr/lib/systemd/system`, ours in `/etc/systemd/system` (wins) · `/dev` = device files · `/proc` = live kernel/process info, nothing on disk. Note needs a tree diagram and a "where do I look" table |
+| ⬜ | 5 | 67 | `ls /dev` shows no `sda` or `nvme`? | No `sda` because the disk is NVMe, not SATA. `nvme0n1` **is** there: `nvme0` = controller, `n1` = namespace (the disk), `p1`…`p6` = partitions (they start at 1, so the book's `sda0` is wrong). `grep nvme*` failed because zsh expanded the glob **before** grep ran (Ch.1); quote patterns: `grep 'nvme'`. Both shells expand globs the same way; they differ only when **nothing matches**: zsh stops with an error, bash passes `nvme*` through as-is. If a matching file existed in the current dir, both would break. Use `lsblk` to see disks, partitions and mount points. `loop*` are snap images, `zram0` is compressed swap in RAM |
+| ⬜ | 5 | 60 | How do I see a block special file on my own machine? | `ls -l /dev/nvme0n1p6` → `b` first, `root disk`, and `259, 6` (**major** = which kernel driver, **minor** = which device) instead of a size. Compare `ls -l /dev/null` → `c` (character device, byte stream). `cat /proc/devices` maps major numbers to drivers. A normal user can't read the disk (`Permission denied`: not in group `disk`), which protects every file on it. With `sudo` it works but prints "nothing": the first 1024 bytes of an ext4 partition are zero bytes (invisible); pipe to `xxd` to see them, and `sudo file -s` to identify the filesystem. Safe hands-on: make a loop device from a file (`truncate`, `losetup`, `mkfs.ext4`, `mount`) |
+| ⬜ | 5 | 61 | How do I try the symlink example (`versions/latest -> bin/app-3.1`)? | `ln -s TARGET LINKNAME`. `ls -l` shows `l` and `->`; the link's size = the number of characters in the target path. A relative target is resolved **from the link's own directory**, not from where you ran `ln`, so the book's example is broken (needs `../bin/app-3.1`). `readlink` shows the stored text, `readlink -f` the real file. Delete the target → **dangling** link. `ln -sfn` swaps the target: the release pattern (`current -> releases/v2`), same idea as Kubernetes' ConfigMap `..data` symlink |
+| ⬜ | 5 | 61 | What are real DevOps uses for symbolic links? | Keep application paths stable while switching versioned releases (`current -> releases/vN`) for deployment or rollback; publish validated configuration through a stable path and switch targets before reload/restart; Kubernetes uses symlink-based projected ConfigMap/Secret volumes. Links store paths, so moving/removing a target breaks them; relative targets resolve from the link’s directory. |
 
 ---
 
@@ -389,4 +417,9 @@ The old `CompTIA Linux+ Guide to Linux Certification ( PDFDrive ).pdf` is the 4t
 
 Questions that came up while reading, to answer in a later session or chapter.
 
-- _(none yet)_
+- 🔁 Re-check at next recall: which setting makes a leading-space command skip history? What does `!mkdir` expand to? (Answered in session 5; you were unsure.)
+
+- 🔁 Ch.5 recall and explain-back pending (2026-12-01).
+    1. A Go service needs persistent state, an admin-edited config file, and live process information. Where would you look for each, and which one is exposed by the kernel on demand?
+    2. A file has a symlink and a hard link pointing to it. You remove the original filename. Which link can still open the contents, and why?
+    3. If the destination directory already exists, what lands in it when you sync from `releases/v2` compared with `releases/v2/`?
