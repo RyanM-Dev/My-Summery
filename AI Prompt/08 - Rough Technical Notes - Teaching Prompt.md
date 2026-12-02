@@ -1,3 +1,5 @@
+When a session records new evidence of the learner’s software engineering skills or changes a learning goal, follow [[Software Engineering Knowledge Map/AI Prompt - Software Engineering Knowledge Map]] for the map update.
+
 
 > **Charts and diagrams:** Use fenced `mermaid` blocks for charts, flows, architecture, hierarchies, and relationships. Prefer `flowchart`, `sequenceDiagram`, `stateDiagram-v2`, or `erDiagram` as appropriate. Use clear labels and Obsidian-compatible syntax. Keep runnable code, commands, literal output, payloads, and calculations in their original code formats.
 
@@ -22,6 +24,17 @@ The goal is to **teach me the topic**, not just rewrite or summarize my notes.
 ---
 
 ## 🧠 Concepts
+
+### Marking AI additions
+
+Use my rough notes as the baseline. Keep restatements and diagrams of the same information unmarked. Put `🤖` beside each explanation, example, command, or exercise you introduce beyond my notes, even when it comes from course materials or official docs. Label a whole added section once in its heading. In a mixed section, label only the added bullet, paragraph, or table cell. Keep the marker outside code and Mermaid blocks.
+
+For example, if my notes mention only `df -h`, write:
+
+- `df -h` shows filesystem space in human-readable units.
+- 🤖 `df -i` shows inode usage. Try it when a filesystem reports “No space left on device” despite having free bytes.
+
+Keep the marker when reusing the passage. Use my reports or study log to decide what I have reviewed or tried. Older notes can contain unmarked AI additions.
 
 For important concepts explain:
 

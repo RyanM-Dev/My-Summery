@@ -1,5 +1,7 @@
 # Linux Handbook — Maintenance and Note Prompt
 
+When a session records new evidence of the learner’s software engineering skills or changes a learning goal, follow [[Software Engineering Knowledge Map/AI Prompt - Software Engineering Knowledge Map]] for the map update.
+
 > **Purpose:** Keep **one unified Linux reference** in `Linux/Linux Handbook/`. It merges every Linux concept the learner has studied, from any source (SDGL, the Nana course, Server Administration, the books), into numbered notes ordered from beginner to advanced.
 >
 > **Style:** Follow [[DevOps/NaNa/AI Prompt - NANA DevOps|AI Prompt - NANA DevOps]] in full: direct explanations, examples, Mermaid diagrams, grouped bullets, meaningful emojis, generous spacing, collapsed Q&A, and the required ending.
@@ -133,6 +135,8 @@ Every note ends with this table. It lists **every** source for the note's concep
 **When:** every time the learner finishes studying something about Linux, from any source, and its source note is written. That includes an SDGL chapter, a Nana lesson, a Server Administration note, or a CompTIA or Bible section from the reading plan.
 
 1. 🔎 **List the new concepts** the learner studied in this session.
+
+   Use the learner's rough notes or study record to establish coverage. If a supplemental detail accompanies a studied concept into the Handbook, carry its `🤖` label into the merged passage. Count a supplemental topic toward study progress only when the learner confirms covering it.
 
 2. 🗂️ **Find each concept's Handbook note** with the curriculum table above.
 

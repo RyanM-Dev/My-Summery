@@ -1,5 +1,7 @@
 # gRPC Microservices in Go — Refactored Notes Prompt
 
+When a session records new evidence of the learner’s software engineering skills or changes a learning goal, follow [[Software Engineering Knowledge Map/AI Prompt - Software Engineering Knowledge Map]] for the map update.
+
 > **Purpose:** Rewrite the crowded study guides in `Go/gRPC Microservices in Go/` into short, readable chapter notes that teach one concept at a time.
 >
 > **Style blend:** The concept-by-concept, code-first flow of [[Go/Concurrency in Go/04 - Chapter Four/3.Preventing Goroutine Leaks|Concurrency in Go]] + the direct voice, diagrams, spacing, and required ending of [[DevOps/NaNa/AI Prompt - NANA DevOps|Nana DevOps]].

@@ -1,5 +1,7 @@
 # General Study Guide Prompt
 
+When a session records new evidence of the learner’s software engineering skills or changes a learning goal, follow [[Software Engineering Knowledge Map/AI Prompt - Software Engineering Knowledge Map]] for the map update.
+
 > **Charts and diagrams:** Use fenced `mermaid` blocks for charts, flows, architecture, hierarchies, and relationships. Prefer `flowchart`, `sequenceDiagram`, `stateDiagram-v2`, or `erDiagram` as appropriate. Use clear labels and Obsidian-compatible syntax. Keep runnable code, commands, literal output, payloads, and calculations in their original code formats.
 
 
@@ -131,6 +133,14 @@ You are a {{CURRENT_YEAR}} senior expert in {{TOPIC_DOMAIN}} and a technical edu
 - Do not use the section sign (§). Write `Ch.5.2` instead.
 
 ---
+
+## Marking AI additions
+
+Use the visible, searchable label `🤖` wherever you introduce material beyond the learner's rough notes. For a book or video session without rough notes, use the passage or segment the learner reports covering as the baseline. A whole book, linked reference, or generated guide can contain more than the learner has seen.
+
+- Leave faithful paraphrases, reordering, and diagrams of the same facts unmarked. Mark new explanations, examples, commands, exercises, or facts you supply, including additions from other references. Keep their source citations.
+- Put the label on the smallest unit that contains the whole addition. Prefix a single bullet or table cell with `🤖`. For a whole section, put it in the heading once. For code, diagrams, or collapsed answers, label the surrounding heading, caption, or added answer so the original syntax still works.
+- Keep the label when summarizing, regenerating, or merging the material into another note. If the learner later reviews it, record that in the study log or tracker and retain its origin label. For reading, watching, or practice progress, use the learner's report or recorded evidence. In older or mixed-origin notes, unmarked material has unknown coverage unless the original notes or study record establish it.
 
 ## INTERNET RESEARCH ({{USE_INTERNET_RESEARCH}})
 
