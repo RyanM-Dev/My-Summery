@@ -6,6 +6,14 @@ Add the most recent sessions at the top. Record time in minutes or hours and min
 
 ## Sessions
 
+### 2026-12-03 — SDGL Chapter 5 explain-back
+
+- **Time spent:** Not reported
+- **Source and section:** SDGL Ch.5, *Introducing Files*, pp. 51–69 [PDF 82–100].
+- **Completed:** Correctly identified kernel-generated `/proc/<PID>` data and predicted that the hard link survives removal of the original filename. Described using a stable symlink for config. Reviewed `/etc` for admin config, `/var/lib` for persistent state, and how the source slash affects `rsync`. Re-check the file locations and source slash later.
+- **Reference:** [[../5. Introducing Files|Introducing Files]] · [[Linux/Linux Handbook/2. Files and Directories|Files and Directories]]
+- **Next:** Read CompTIA Linux+ 6th ed., Ch.4 *Linking Files*, pp. 125–129 [PDF 141–145].
+
 ### 2026-12-01 — Nana course deferral clarified
 
 - **Source and section:** Nana DevOps, after ep. 105 (*Jenkins Shared Library*).
