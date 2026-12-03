@@ -51,7 +51,7 @@ Your recorded foundation is Go backend development with gRPC, relational databas
 | Track | Outcome | Current evidence of direction |
 | --- | --- | --- |
 | **1 · Platform engineering** | 🤖 Give a developer a repeatable way to build, deploy and check a service. | First priority confirmed by the learner on 2026-12-02. |
-| Supporting track · Linux and DevOps | Understand the Linux behavior behind Kubernetes workloads and write shell scripts suitable for a Jenkins step or container entrypoint. | [[Linux/The Software Developer’s Guide to Linux/README#🐚 Shell Scripting Track\|Linux plan]] · [[Linux/The Software Developer’s Guide to Linux/AI Prompt - SDGL#👤 Learner profile\|stated goal]] |
+| Supporting track · DevOps | Deploy and operate a service. Build Linux and scripting depth where the work calls for it. | [[DevOps/DevOps Study Plan\|DevOps study plan]] · [[Linux/The Software Developer’s Guide to Linux/README#🐚 Shell Scripting Track\|Linux scripting track]] |
 | Go backend and IoT | Take a device message from the broker through validation into observable backend state. | [MQTT practice tracker][mqtt], lessons 4–6 |
 | Data systems | Explain operational and analytical workloads and use their different requirements to reason about data design. | [[System Design/Designing Data-Intensive Applications/README#🗓️ Session Log\|DDIA reading and recall]] |
 
@@ -102,7 +102,7 @@ The Linux and delivery rows below record your current foundation. These three ta
 | Skill | Current | 🤖 Target | Evidence | 🤖 Next check |
 | --- | --- | --- | --- | --- |
 | Choose whether to reload, restart, enable or start a service | 🟢 Working for the conceptual decision | Linux · working | Nov 17 recall, logged Nov 18 · distinguished all four operations and host versus container PID 1. [[Linux/The Software Developer’s Guide to Linux/README#🗓️ Session Log\|SDGL log]] | Choose an operation after a config edit and another for boot persistence. |
-| Explain how a symbolic link resolves | 🟡 Familiar | Linux · working | Nov 19 · investigated a relative target. Dec 1 · finished Ch. 5, explain-back deferred. [[Linux/The Software Developer’s Guide to Linux/README#🗓️ Session Log\|SDGL log]] | Predict what happens after moving the link to another directory. |
+| Explain how a symbolic link resolves | 🟡 Familiar | Linux · working | Nov 19 · investigated a relative target. Dec 3 explain-back · described using a stable config pathname and predicted that a hard link survives removal of the original name. [[Linux/The Software Developer’s Guide to Linux/README#🗓️ Session Log\|SDGL log]] | Predict what happens after moving the link to another directory. |
 | Write a robust shell entrypoint | 🟡 Familiar with scripting basics | DevOps · working | [[Linux/The Software Developer’s Guide to Linux/AI Prompt - SDGL#👤 Learner profile\|Explicit self-assessment]] and shell practice goal. | Pass an argument containing spaces and preserve the child process exit status. |
 | Explain the roles of Kubernetes components | 🟡 Familiar | DevOps · working | Dec 1 · watched episode 126 and supplied rough notes. Practice and review unreported. [[Linux/The Software Developer’s Guide to Linux/Study Log/Study Sessions\|Study record]] | Explain who selects the node and who starts the containers there. |
 | Isolate a DNS, socket or port-exposure problem | ⚪ Unassessed for diagnosis | Linux · working | [[Linux/The Software Developer’s Guide to Linux/README#✅ What You Already Know\|Tracker]] lists DNS, ports and firewall concepts. | Show the observation that distinguishes name resolution from TCP reachability. |
@@ -126,7 +126,7 @@ The Linux and delivery rows below record your current foundation. These three ta
 
 ### Resume points for supporting tracks
 
-1. **Linux — Kubernetes recall.** From memory, trace a newly scheduled Pod from the scheduler to the kubelet and container runtime. Then compare with [[DevOps/NaNa/Kubernetes/1 - Kubernetes Components|episode 126]]. Done when you can identify the component making each decision. Keep the Ch. 5 explain-back deferred until you resume SDGL.
+1. **DevOps — Kubernetes.** Follow the current phase in the [[DevOps/DevOps Study Plan|DevOps study plan]].
 2. **Backend — one end-to-end Go message.** Resume MQTT lesson 6, step 4. Connect the receive loop to the device-view service. Done when an accepted message updates the expected device and you can explain what happened. Track the outstanding lesson 5 broker demonstration separately. [Practice tracker][mqtt]
 3. **Data systems — workload trade-offs.** Resume the pending DDIA recall on pp. 7–9. Done when you can explain why analysts use a warehouse and distinguish ETL from ELT on one example. [[System Design/Designing Data-Intensive Applications/README|DDIA tracker]]
 

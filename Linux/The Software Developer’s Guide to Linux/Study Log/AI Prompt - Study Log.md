@@ -2,7 +2,7 @@
 
 When a session records new evidence of the learner’s software engineering skills or changes a learning goal, follow [[Software Engineering Knowledge Map/AI Prompt - Software Engineering Knowledge Map]] for the map update.
 
-Use this prompt when the learner reports study work, adds a duration, or corrects a prior session. The log covers SDGL, Nana, related books, labs, and review. For next-step advice, follow the [[../AI Prompt - SDGL|SDGL rulebook]].
+Use this prompt when the learner reports study work, adds a duration, or corrects a prior session. The log covers DevOps study across Nana, labs, Linux books, documentation, and review. For next-step advice, follow the [[DevOps/AI Prompt - DevOps Study Plan|DevOps study instructions]]. A **Next** entry records the advice from that sitting.
 
 1. Read [[Study Sessions]] and locate the matching entry. Use the date the learner gives. When they say they just finished, use the current local date. Use `Date not reported` for older work with no confirmed date.
 2. Record one entry per distinct sitting. Put multiple activities in the same entry when the learner reports them as part of one sitting. Extend the existing entry for a follow-up about that sitting, even if it arrives on a later day.

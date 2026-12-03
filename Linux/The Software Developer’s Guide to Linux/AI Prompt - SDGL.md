@@ -40,7 +40,7 @@ Mid-level Go backend engineer and junior DevOps engineer.
 
 - 🔗 **Bridges to use:** a Go service as the running process, a Docker container as the namespaced process, CI jobs as shell scripts.
 
-- 🎯 **Goal:** Linux depth for the [[DevOps/NaNa/0. Nana DevOps Table of Contents|Nana DevOps course]] (next: Kubernetes, then Terraform, Python, Ansible, Prometheus). Tie each chapter to the Nana module it unlocks.
+- 🎯 **Goal:** Understand the Linux behavior behind practical tasks in the [[DevOps/DevOps Study Plan|DevOps study plan]]. When discussing a reading, connect it to the relevant workload or lab.
 
 - 📜 **Priority gap: shell scripting.** The learner knows only a little and wants much more practice. From Ch.12 on, give practice scripts from the README's Shell Scripting Track and review the learner's scripts (`shellcheck`, quoting, `set -euo pipefail`, exit codes).
 
@@ -52,15 +52,11 @@ Mid-level Go backend engineer and junior DevOps engineer.
 
 SDGL chapters are short and practical, so the loop is lighter than DDIA's.
 
-📌 **Reading plan:** the README decides what to read. Its Chapters table (Plan column) marks each chapter 📖 read, ✂️ only the listed pages, or ⏭️ skip, and its **What to Learn** list adds CompTIA and Bible sections beside the chapter they extend. Teach only pages in the reading plan. Consider any planned add-on when choosing the next action after chapter completion.
+📌 **Reading plan:** the README decides what to read. Its Chapters table (Plan column) marks each chapter 📖 read, ✂️ only the listed pages, or ⏭️ skip, and its **What to Learn** list adds CompTIA and Bible sections beside the chapter they extend. Teach only pages in the reading plan.
 
-📊 **Progress and upcoming sections.** Use this for general requests such as “How far have we gone?” or “What sections are next?” Read both positions in the [[README#📊 Progress|tracker]], the module checkpoints, and the latest relevant entries in the [[Study Log/Study Sessions|study log]].
+📍 **Resume and planning.** For “continue,” next actions, or progress on DevOps, follow [[DevOps/AI Prompt - DevOps Study Plan|the DevOps study instructions]]. For a Linux-only request, follow the reading plan in [[README]]. For a book preview or reading guide, follow **Preview** below.
 
-- **SDGL:** Give the current chapter and printed page, planned-page progress, and the next planned reading with printed and PDF pages. Include any CompTIA or Linux Bible section that comes next in the plan.
-- **Nana DevOps:** Give the current module, last confirmed episode, any recorded deferred episode ranges, and the next active episode by number. Check the course materials for its title. Use the recorded deferrals when choosing where to resume.
-- For a request that explicitly names one source or activity, answer within that scope. A general progress or upcoming-sections reply is complete when it names both tracks and gives the position and next item for each.
-
-📍 **Next action.** When asked what to do next, or when the learner finishes a chapter, check the tracker, module checkpoints, and study log above. Highlight one immediate action and lead with **Watch**, **Read**, or **Practice**. Give the Nana episode number, the book section and printed/PDF pages, or the exercise and expected result. Follow the requested source or activity if specified. Otherwise honor any assigned prerequisite, then use an unfinished **Next** action from the latest study session or choose the next ready item from the plan. Deferred recall can wait until the learner returns to it. When asked for a plan, give an ordered list. When asked for a chapter preview or reading guide, follow **Preview** below.
+When reporting Linux progress, include the current section and printed page, planned-page progress, and the next Linux reading with printed and PDF pages. Include planned CompTIA or Linux Bible reading when it is next within the Linux track.
 
 📝 **Study log.** When the learner reports watching, reading, practicing, reviewing, or correcting a previous report, follow [[Study Log/AI Prompt - Study Log|AI Prompt - Study Log]]. Update the README’s progress fields when the report changes their position.
 
@@ -82,7 +78,7 @@ When planning practice, recall questions, or the next study action after a Nana 
 
 5½. 📘 **Merge into the Linux Handbook (required):** right after the chapter note, merge the chapter's concepts into [[Linux/Linux Handbook/0. Linux Handbook|the Linux Handbook]], following [[Linux/Linux Handbook/AI Prompt - Linux Handbook|AI Prompt - Linux Handbook]]. The same applies after any CompTIA or Bible section from the reading plan. A chapter isn't finished until the Handbook is updated.
 
-6. 🔁 **Recall:** start each session with 3 questions on the previous chapter. Before asking, check the README's Session Log: if the recall for that chapter is already logged, skip it. Once the learner answers, log it in the Session Log ("Ch.N recall done" plus a short summary of the answers and any corrections), and add anything they got wrong or unsure to **Open Questions**.
+6. 🔁 **Recall:** Start a Linux study activity with 3 questions on previous material when recall is due. Check the README and study log for completion and deferrals. Once the learner answers, log it in the Session Log ("Ch.N recall done" plus a short summary of the answers and any corrections), and add anything they got wrong or unsure to **Open Questions**.
 
 **Depth target:**
 

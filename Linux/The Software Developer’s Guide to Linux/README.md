@@ -6,7 +6,7 @@
 >
 > 📘 **Unified notes:** every concept you study here is merged into the [[Linux/Linux Handbook/0. Linux Handbook|Linux Handbook]].
 >
-> 🎯 **Why this book:** Linux depth for the [[DevOps/NaNa/0. Nana DevOps Table of Contents|Nana DevOps course]]. See the course position below and use [[#📖 What to Learn|What to Learn]] for the planned Linux reading.
+> 🎯 **Why this book:** Linux depth for work in the [[DevOps/DevOps Study Plan|DevOps study plan]]. Use that plan to resume DevOps. Use [[#📖 What to Learn|What to Learn]] for the book order and supporting Linux resources.
 
 > [!toc]- 📑 Contents
 >
@@ -32,13 +32,21 @@
 
 **Whole book:** `68 / 242 pages · 28%`. The plan skips 68 pages your Nana notes already cover.
 
-**📍 Linux position:** Ch.5 reading complete through p. 69. Explain-back pending. Next reading is C6 Ch.4 *Linking Files* (p. 125 [PDF 141]).
+**📍 Linux position:** SDGL Ch.5 is complete through p. 69. Explain-back and Handbook merge recorded. Next reading is C6 Ch.4 *Linking Files*, pp. 125–129 [PDF 141–145].
 
 **☸️ Nana course position:** Finished ep. 126 in **Module 10, Kubernetes**. Deferred after ep. 105 (*Jenkins Shared Library*): the remaining Jenkins episodes (106–108) and Module 9, AWS (109–123). See [[DevOps/NaNa/Kubernetes/1 - Kubernetes Components|Kubernetes Components]] and the [[Study Log/Study Sessions#2026-12-01 — Nana episode 126 completed|study log entry]].
 
 ---
 
-## 📖 Current Chapter: Ch.5 Introducing Files
+## 📖 Linux reading resume point: CompTIA 6th ed., Ch.4 Linking Files
+
+- [ ] 📖 Read *Linking Files*, printed pp. 125–129 [PDF 141–145]. Begin at the section heading and stop at *File and Directory Permissions*.
+
+After this reading, resume SDGL Ch.6 at p. 79 [PDF 110].
+
+---
+
+## 📖 Completed Chapter: Ch.5 Introducing Files
 
 <progress value="14" max="14"></progress> `14 / 14 planned pages` · 📖 51–53, 59–69 · 👀 skim 54–58 (not counted)
 
@@ -78,7 +86,7 @@ Page numbers are the book's **printed** pages; add 31 for the PDF page. Progress
 | 2 | Working with Processes | 21–36 | ✅ Done | <progress value="16" max="16"></progress> 16/16 ✅ | [[2. Working with Processes\|📝]] |
 | 3 | Service Management with systemd | 37–44 | ✅ Done | <progress value="8" max="8"></progress> 8/8 ✅ | [[3. Service Management with systemd\|📝]] |
 | 4 | Using Shell History | 45–49 | ✅ Done | <progress value="5" max="5"></progress> 5/5 ✅ | [[4. Using Shell History\|📝]] |
-| 5 | Introducing Files | 51–69 | ✅ Done | <progress value="14" max="14"></progress> 14/14 ✅ | |
+| 5 | Introducing Files | 51–69 | ✅ Done | <progress value="14" max="14"></progress> 14/14 ✅ | [[5. Introducing Files\|📝]] |
 | 6 | Editing Files on the Command Line | 71–80 | ✂️ 79–80 | <progress value="0" max="2"></progress> 0/2 | |
 | 7 | Users and Groups | 81–91 | ✂️ 88–90 | <progress value="0" max="3"></progress> 0/3 | |
 | 8 | Ownership and Permissions | 93–102 | ⏭️ Skip | — | |
@@ -118,7 +126,8 @@ mindmap
       📖 Regex
     📁 Files and storage
       🟡 Filesystem tree
-      🟡 Links and inodes
+      ✅ Links and inodes
+      🟡 rsync source path
       📖 Mounts, df, du
     ⚙️ Processes and services
       ✅ Processes and signals
@@ -188,7 +197,7 @@ mindmap
 
 ## 📖 What to Learn
 
-Work from top to bottom. SDGL is the spine. **C6** (CompTIA 6th ed.) and **B** (Linux Bible) items sit beside the chapter they extend.
+When studying Linux in book order, work from top to bottom. SDGL is the main book. **C6** (CompTIA 6th ed.) and **B** (Linux Bible) items sit beside the chapter they extend. During DevOps study, select the section that addresses a question from the active phase.
 
 Pages are printed pages, with the PDF page in brackets for C6 and B. ☸️ 📈 🏗️ 🤖 mark the Nana module the reading prepares you for.
 
@@ -241,10 +250,10 @@ Pages are printed pages, with the PDF page in brackets for C6 and B. ☸️ 📈
 - [ ] **SDGL Ch.17 HTTP and load balancing** · pp. 235–251
     - 502, 503, 504, headers, HTTP versions, balancing methods, sticky sessions, `curl`.
     - ☸️ Services and Ingress are load balancers. A 503 from Ingress usually means no ready Pods.
-    - 💡 If you reach eps 133–134 (Services, Ingress) first, read this chapter then.
+    - 💡 Use the relevant sections if you need more HTTP or load-balancing context during eps. 133–134 (Services and Ingress).
     - 🛠️ Apply: [[DevOps/Server Administration/10. TLS HTTPS and Reverse Proxy Exposure|TLS, HTTPS and Reverse Proxy Exposure]]
 
-### 🅱️ Stage B: Disks, performance, networking (before 📈 Prometheus, module 16)
+### 🅱️ Stage B: Disks, performance, networking
 
 - [ ] **Mounts:** B Ch.12 *Mounting Filesystems* · pp. 289–298 [PDF 319–328]
     - `mount`, `/etc/fstab`, swap. ☸️ A PersistentVolume is a mount on the node.
@@ -285,7 +294,7 @@ Pages are printed pages, with the PDF page in brackets for C6 and B. ☸️ 📈
 - [ ] Optional: **Archives and backups:** C6 Ch.11 *Compression* and *tar* · pp. 432–447 [PDF 448–463]
     - 🛠️ Apply: [[DevOps/Server Administration/8. Backups and Restore|Backups and Restore]]
 
-### 🅳 Stage D: Security (before Kubernetes RBAC and security, eps 143 and 146)
+### 🅳 Stage D: Security
 
 You already know SSH hardening and `ufw` with Docker from the Server Administration notes 1–3.
 
@@ -344,9 +353,9 @@ Practise in `~/sdgl-lab`, a VM or a container. Every script starts with `set -eu
 
 ## 🎯 What Each Nana Module Needs
 
-| Module | Eps | Linux it leans on | Linux reading and timing |
+| Module | Eps | Linux it leans on | Supporting Linux reading |
 |---|---|---|---|
-| ☸️ 10 Kubernetes | 124–148 | Signals and PID 1 ✅, systemd ✅, DNS ✅, config layers, links and mounts, UIDs, text processing, logs, HTTP and load balancing, cgroups and namespaces | Use Stage A for reading and practice. Complete Stage D security reading before eps. 143 and 146 |
+| ☸️ 10 Kubernetes | 124–148 | Signals and PID 1 ✅, systemd ✅, DNS ✅, config layers, links and mounts, UIDs, text processing, logs, HTTP and load balancing, cgroups and namespaces | Stage A for Linux gaps in Kubernetes labs. Use Stage D for OS security context when RBAC or production security raises a Linux question |
 | ☁️ 9 AWS (later) | 109–123 | SSH key files (`chmod 400`), CIDR ✅, `~/.aws/config` and env vars, `user_data` | SDGL Ch.10, 12, 13 · B Ch.29 |
 | ☸️ 11 EKS (later) | 149–159 | `~/.kube/config` and `KUBECONFIG`, scripted pipeline steps | SDGL Ch.10, 12 |
 | 🏗️ 12 Terraform | 160–186 | `TF_VAR_*` env vars ✅, SSH keys, `user_data` scripts, provisioners over SSH | SDGL Ch.12, 13 · B Ch.29 |
@@ -394,6 +403,7 @@ The old `CompTIA Linux+ Guide to Linux Certification ( PDFDrive ).pdf` is the 4t
 | 6 | 2026-11-18 | Read Ch.5 pp. 51–54: text vs. binary files, line endings, the filesystem tree. Questions (logged in Questions While Reading): CRLF line endings; what each FHS directory is for (book errors: `/var/lib` is app state, not libraries; `/var/lib/systemd` is state, not config); why `ls /dev` showed no `sda` (NVMe naming, `lsblk`) and why `grep nvme*` failed (zsh glob expansion, quote patterns). Added rules: Read/Skim/Skip guide in every preview; in-book questions go into the notes | 👀 Skim pp. 54–58, then 📖 read from p. 59 (Editing files, then links) |
 | 7 | 2026-11-19 | Skimmed pp. 54–59, read p. 60 (file types). Questions (logged): trying a block special file (`ls -l` `b`, major/minor, `Permission denied` as `ryan`, zero bytes at the start of ext4, `file -s`, loop-device lab); trying a symlink (book's `versions/latest` example is broken: relative targets resolve from the link's directory; `ln -sfn` release pattern). Recall on pp. 51–54 asked, not answered yet | Recall on pp. 51–54, then 📖 read from p. 61 (Symbolic links) |
 | 8 | 2026-12-01 | Finished Ch.5 through p. 69. Chapter review questions recorded in Open Questions | Explain back Ch.5, then write the chapter note and merge it into the Handbook. Next reading is C6 Ch.4 Linking Files, pp. 125–129 [PDF 141–145] |
+| 9 | 2026-12-03 | Ch.5 explain-back: identified `/proc/<PID>` and predicted the hard link survives. Reviewed `/etc` for config, `/var/lib` for state, and the effect of an `rsync` source slash. Wrote the chapter note and merged it into Handbook note 2 | Read C6 Ch.4 Linking Files, pp. 125–129 [PDF 141–145] |
 
 ---
 
@@ -404,12 +414,12 @@ Questions you asked about the book's text. Each one goes into the chapter note (
 | ✓ | Ch. | Page | Question | Short answer |
 |---|---|---|---|---|
 | ✅ | 4 | 47 | Isn't skipping space-prefixed commands a security hole? | No. History is a convenience file you own, not an audit log. Auditing is `sudo` logs, `auditd`, remote logs |
-| ⬜ | 5 | 53 | What does the line-endings passage mean? | Linux ends lines with LF (`\n`), Windows with CRLF (`\r\n`). The extra `\r` breaks scripts (`/bin/bash^M: bad interpreter`), Docker entrypoints and `.env` values. Detect with `file`/`cat -A`, fix with `dos2unix` or `sed -i 's/\r$//'`, prevent with `.gitattributes` `eol=lf` |
-| ⬜ | 5 | 53–54 | The FHS directory list is too short: what is each directory for? | `/etc` = config (text, edited by admins) · `/bin` `/sbin` = symlinks to `/usr/bin` `/usr/sbin` on modern Ubuntu · `/usr/bin` = apt-installed programs, `/usr/local/bin` = programs you install by hand, `/opt` = self-contained apps · `/var/log` = logs, `/var/lib` = apps' persistent **state** (Docker, Postgres, apt), not libraries (book error) · `/var/lib/systemd` = systemd **state** (timer stamps), not config (book error); config is `/etc/systemd`, package units in `/usr/lib/systemd/system`, ours in `/etc/systemd/system` (wins) · `/dev` = device files · `/proc` = live kernel/process info, nothing on disk. Note needs a tree diagram and a "where do I look" table |
-| ⬜ | 5 | 67 | `ls /dev` shows no `sda` or `nvme`? | No `sda` because the disk is NVMe, not SATA. `nvme0n1` **is** there: `nvme0` = controller, `n1` = namespace (the disk), `p1`…`p6` = partitions (they start at 1, so the book's `sda0` is wrong). `grep nvme*` failed because zsh expanded the glob **before** grep ran (Ch.1); quote patterns: `grep 'nvme'`. Both shells expand globs the same way; they differ only when **nothing matches**: zsh stops with an error, bash passes `nvme*` through as-is. If a matching file existed in the current dir, both would break. Use `lsblk` to see disks, partitions and mount points. `loop*` are snap images, `zram0` is compressed swap in RAM |
-| ⬜ | 5 | 60 | How do I see a block special file on my own machine? | `ls -l /dev/nvme0n1p6` → `b` first, `root disk`, and `259, 6` (**major** = which kernel driver, **minor** = which device) instead of a size. Compare `ls -l /dev/null` → `c` (character device, byte stream). `cat /proc/devices` maps major numbers to drivers. A normal user can't read the disk (`Permission denied`: not in group `disk`), which protects every file on it. With `sudo` it works but prints "nothing": the first 1024 bytes of an ext4 partition are zero bytes (invisible); pipe to `xxd` to see them, and `sudo file -s` to identify the filesystem. Safe hands-on: make a loop device from a file (`truncate`, `losetup`, `mkfs.ext4`, `mount`) |
-| ⬜ | 5 | 61 | How do I try the symlink example (`versions/latest -> bin/app-3.1`)? | `ln -s TARGET LINKNAME`. `ls -l` shows `l` and `->`; the link's size = the number of characters in the target path. A relative target is resolved **from the link's own directory**, not from where you ran `ln`, so the book's example is broken (needs `../bin/app-3.1`). `readlink` shows the stored text, `readlink -f` the real file. Delete the target → **dangling** link. `ln -sfn` swaps the target: the release pattern (`current -> releases/v2`), same idea as Kubernetes' ConfigMap `..data` symlink |
-| ⬜ | 5 | 61 | What are real DevOps uses for symbolic links? | Keep application paths stable while switching versioned releases (`current -> releases/vN`) for deployment or rollback; publish validated configuration through a stable path and switch targets before reload/restart; Kubernetes uses symlink-based projected ConfigMap/Secret volumes. Links store paths, so moving/removing a target breaks them; relative targets resolve from the link’s directory. |
+| ✅ | 5 | 53 | What does the line-endings passage mean? | Linux ends lines with LF (`\n`), Windows with CRLF (`\r\n`). The extra `\r` breaks scripts (`/bin/bash^M: bad interpreter`), Docker entrypoints and `.env` values. Detect with `file`/`cat -A`, fix with `dos2unix` or `sed -i 's/\r$//'`, prevent with `.gitattributes` `eol=lf` |
+| ✅ | 5 | 53–54 | The FHS directory list is too short: what is each directory for? | `/etc` = config (text, edited by admins) · `/bin` `/sbin` = symlinks to `/usr/bin` `/usr/sbin` on modern Ubuntu · `/usr/bin` = apt-installed programs, `/usr/local/bin` = programs you install by hand, `/opt` = self-contained apps · `/var/log` = logs, `/var/lib` = apps' persistent **state** (Docker, Postgres, apt), not libraries (book error) · `/var/lib/systemd` = systemd **state** (timer stamps), not config (book error); config is `/etc/systemd`, package units in `/usr/lib/systemd/system`, ours in `/etc/systemd/system` (wins) · `/dev` = device files · `/proc` = live kernel/process info, nothing on disk. Note needs a tree diagram and a "where do I look" table |
+| ✅ | 5 | 67 | `ls /dev` shows no `sda` or `nvme`? | No `sda` because the disk is NVMe, not SATA. `nvme0n1` **is** there: `nvme0` = controller, `n1` = namespace (the disk), `p1`…`p6` = partitions (they start at 1, so the book's `sda0` is wrong). `grep nvme*` failed because zsh expanded the glob **before** grep ran (Ch.1); quote patterns: `grep 'nvme'`. Both shells expand globs the same way; they differ only when **nothing matches**: zsh stops with an error, bash passes `nvme*` through as-is. If a matching file existed in the current dir, both would break. Use `lsblk` to see disks, partitions and mount points. `loop*` are snap images, `zram0` is compressed swap in RAM |
+| ✅ | 5 | 60 | How do I see a block special file on my own machine? | `ls -l /dev/nvme0n1p6` → `b` first, `root disk`, and `259, 6` (**major** = which kernel driver, **minor** = which device) instead of a size. Compare `ls -l /dev/null` → `c` (character device, byte stream). `cat /proc/devices` maps major numbers to drivers. A normal user can't read the disk (`Permission denied`: not in group `disk`), which protects every file on it. With `sudo` it works but prints "nothing": the first 1024 bytes of an ext4 partition are zero bytes (invisible); pipe to `xxd` to see them, and `sudo file -s` to identify the filesystem. Safe hands-on: make a loop device from a file (`truncate`, `losetup`, `mkfs.ext4`, `mount`) |
+| ✅ | 5 | 61 | How do I try the symlink example (`versions/latest -> bin/app-3.1`)? | `ln -s TARGET LINKNAME`. `ls -l` shows `l` and `->`; the link's size = the number of characters in the target path. A relative target is resolved **from the link's own directory**, not from where you ran `ln`, so the book's example is broken (needs `../bin/app-3.1`). `readlink` shows the stored text, `readlink -f` the real file. Delete the target → **dangling** link. `ln -sfn` swaps the target: the release pattern (`current -> releases/v2`), same idea as Kubernetes' ConfigMap `..data` symlink |
+| ✅ | 5 | 61 | What are real DevOps uses for symbolic links? | Keep application paths stable while switching versioned releases (`current -> releases/vN`) for deployment or rollback; publish validated configuration through a stable path and switch targets before reload/restart; Kubernetes uses symlink-based projected ConfigMap/Secret volumes. Links store paths, so moving/removing a target breaks them; relative targets resolve from the link’s directory. |
 
 ---
 
@@ -417,9 +427,8 @@ Questions you asked about the book's text. Each one goes into the chapter note (
 
 Questions that came up while reading, to answer in a later session or chapter.
 
+- 🔁 Recall pending (asked 2026-12-03, Nana ep. 126): 1. A Go API’s PostgreSQL Pod is replaced and gets a new IP. What should the API connect to, and why? 2. Which Kubernetes resources would you use for the database hostname, password, and data files? 3. Your cluster grows from three nodes to four. Which workload resource keeps one log collector on every eligible node, and why is setting a replica count of four insufficient?
+
 - 🔁 Re-check at next recall: which setting makes a leading-space command skip history? What does `!mkdir` expand to? (Answered in session 5; you were unsure.)
 
-- 🔁 Ch.5 recall and explain-back pending (2026-12-01).
-    1. A Go service needs persistent state, an admin-edited config file, and live process information. Where would you look for each, and which one is exposed by the kernel on demand?
-    2. A file has a symlink and a hard link pointing to it. You remove the original filename. Which link can still open the contents, and why?
-    3. If the destination directory already exists, what lands in it when you sync from `releases/v2` compared with `releases/v2/`?
+- 🔁 Ch.5 re-check after the 2026-12-03 explain-back. Where do admin config and persistent app state live? Where does one file land with and without the source slash in `rsync`?

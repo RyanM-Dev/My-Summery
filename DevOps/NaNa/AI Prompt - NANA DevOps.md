@@ -11,7 +11,7 @@ When a session records new evidence of the learner’s software engineering skil
 
 ## Episode progress
 
-For viewing, review, or practice reports tracked by SDGL, start in the SDGL workspace by reading `/home/ryan/Media/Code/Book/SDGL/AGENTS.md` and follow the study workflow it points to.
+For Nana progress, resume, and next actions, follow [[DevOps/AI Prompt - DevOps Study Plan|the DevOps study instructions]]. Record viewing, review, and practice in the [[Linux/The Software Developer’s Guide to Linux/Study Log/Study Sessions|shared study log]].
 
 ## Reference numbering
 
