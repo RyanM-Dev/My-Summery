@@ -1,5 +1,7 @@
 # AI Prompt - DevOps Study Plan
 
+> **Never store secrets anywhere in Obsidian, including Private/.** Use a secret manager and placeholders. Redact before writing, including attachments and command output. Follow the vault AGENTS.md privacy rules. Use synthetic examples and sanitized progress publicly. Keep secret-free operational evidence only in the ignored, untracked Private/DevOps/ tree. Never link or embed private notes in public material.
+
 Use this prompt for “continue,” next actions, progress, and planning in the DevOps study, including when the chat starts in the SDGL workspace. The [[DevOps/DevOps Study Plan|DevOps study plan]] owns the phase and its intended outcome.
 
 1. Read the current phase in the plan, the [[Linux/The Software Developer’s Guide to Linux/README#📊 Progress|study tracker]], and the latest relevant [[Linux/The Software Developer’s Guide to Linux/Study Log/Study Sessions|study log]] entries. Use confirmed progress and recorded deferrals to locate the resume point. A log entry's **Next** reflects the advice from that sitting.

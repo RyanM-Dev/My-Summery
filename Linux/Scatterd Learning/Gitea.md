@@ -1,5 +1,7 @@
 # Gitea + Gitea Actions Runner — Production Setup Guide
 
+> 🤖 Fictional Compose lab. Use the actual container name from the lab when checking its configuration. Keep all credential values outside Obsidian.
+
 This document covers the full setup, configuration, and troubleshooting reference for our self-hosted Gitea instance with Gitea Actions (CI/CD) enabled, based on the official Gitea documentation and lessons learned during initial setup.
 
 ---
@@ -86,7 +88,7 @@ services:
       GITEA__server__DOMAIN: git.example.com
       GITEA__server__ROOT_URL: https://git.example.com
       GITEA__server__SSH_DOMAIN: git.example.com
-      GITEA__server__SSH_PORT: 2222
+      GITEA__server__SSH_PORT: 2022
       GITEA__server__LFS_START_SERVER: "true"
       GITEA__server__HTTP_PORT: 3000
 
@@ -100,7 +102,7 @@ services:
       - /etc/timezone:/etc/timezone:ro
       - /etc/localtime:/etc/localtime:ro
     ports:
-      - "2222:2222"   # SSH only – HTTP goes through NPM
+      - "2022:2222"   # SSH only – HTTP goes through NPM
     networks:
       - lab_internal
       - lab_proxy
@@ -124,7 +126,7 @@ networks:
 
 - `GITEA__actions__ENABLED: "true"` is what turns on Actions instance-wide — required before any runner can register jobs.
 - HTTP (port 3000) is **not** published to the host — only reachable internally via `lab_proxy`, and exposed publicly through Nginx Proxy Manager, which proxies `https://git.example.com` → `gitea:3000` over that same network.
-- SSH (port 2222) is published directly since NPM doesn't proxy raw TCP/SSH traffic the same way as HTTP.
+- SSH (port 2022) is published directly since NPM doesn't proxy raw TCP/SSH traffic the same way as HTTP.
 - Least-privilege `cap_drop: ALL` + explicit `cap_add` is good practice — the container only gets the specific Linux capabilities it actually needs.
 
 ### Creating the shared network (one-time)

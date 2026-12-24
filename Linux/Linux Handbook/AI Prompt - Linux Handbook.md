@@ -1,5 +1,7 @@
 # Linux Handbook — Maintenance and Note Prompt
 
+> **Never store secrets anywhere in Obsidian, including Private/.** Use a secret manager and placeholders. Redact before writing, including attachments and command output. Follow the vault AGENTS.md privacy rules. Use synthetic examples and sanitized progress publicly. Keep secret-free operational evidence only in the ignored, untracked Private/DevOps/ tree. Never link or embed private notes in public material.
+
 When a session records new evidence of the learner’s software engineering skills or changes a learning goal, follow [[Software Engineering Knowledge Map/AI Prompt - Software Engineering Knowledge Map]] for the map update.
 
 > **Purpose:** Keep **one unified Linux reference** in `Linux/Linux Handbook/`. It merges every Linux concept the learner has studied, from any source (SDGL, the Nana course, Server Administration, the books), into numbered notes ordered from beginner to advanced.
@@ -120,7 +122,7 @@ Every note ends with this table. It lists **every** source for the note's concep
 
 - 🧹 **Silently fix contradictions.** When sources disagree, give the modern answer (`command -v` over `which`, `ss` over `netstat`, `ip` over `ifconfig`).
 
-- 🧪 **Keep the learner's real examples.** The develop server, the `payment-iran` Go service, the `ryan`, `deploy` and `app` users, and confusions from study sessions are the best examples.
+- 🧪 Preserve the learner’s questions and reasoning. Fictionalize people, accounts, services and operational examples before reuse.
 
 - 🔒 **The vault is public.** Keep `SERVER_IP`, `example.com` and `example.net` placeholders. Never add real addresses, hostnames or secrets.
 

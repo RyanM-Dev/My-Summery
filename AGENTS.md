@@ -1,5 +1,11 @@
 # Workspace Instructions
 
+**Never store secrets anywhere in this vault, including the ignored Private/ directory.** Keep passwords, private keys, tokens, cookies, recovery codes, connection strings with credentials and secret values in a dedicated secret manager. Use empty placeholders or non-sensitive references only. Never copy raw environment files, authentication headers, unreviewed output, screenshots or backups into notes or attachments. Redact before writing. If a secret appears, stop copying it, alert the learner without repeating it and recommend rotation if exposed.
+
+Treat everything outside the vault-root Private/ folder as public. Use fictional infrastructure and sanitized outcomes in lessons, prompts, study logs, flashcards and the Handbook. Omit real host identifiers, account mappings, inventories, incident evidence and remediation status. Never link to or embed local operational records from public notes. Private notes may link to public lessons.
+
+Keep necessary, secret-free operational records under Private/DevOps/ only. Check that the actual destination is Git-ignored and untracked before writing. If either check fails, keep the details out of the vault until fixed. Never force-add ignored files. Keep private attachments under the same ignored tree. Review links, filenames and staged changes before syncing.
+
 Read and follow `/home/ryan/.codex/RTK.md`.
 
 ## Technical notes and study guides

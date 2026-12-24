@@ -1,0 +1,7 @@
+# Local operational records. Never store secrets in the vault.
+/Private/
+
+# Local workspace state can reveal recent note titles and paths.
+/.obsidian/workspace.json
+/.obsidian/workspace-mobile.json
+/.obsidian/plugins/obsidian-git/data.json

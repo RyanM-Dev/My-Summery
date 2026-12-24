@@ -1,5 +1,7 @@
 # The Software Developer's Guide to Linux — Study Prompt
 
+> **Never store secrets anywhere in Obsidian, including Private/.** Use a secret manager and placeholders. Redact before writing, including attachments and command output. Follow the vault AGENTS.md privacy rules. Use synthetic examples and sanitized progress publicly. Keep secret-free operational evidence only in the ignored, untracked Private/DevOps/ tree. Never link or embed private notes in public material.
+
 When a session records new evidence of the learner’s software engineering skills or changes a learning goal, follow [[Software Engineering Knowledge Map/AI Prompt - Software Engineering Knowledge Map]] for the map update.
 
 > **Purpose:** Study *The Software Developer's Guide to Linux* (Packt, David Cohen & Christian Sturm) with Claude, one chapter at a time. Each chapter ends with a reference note.
@@ -54,9 +56,11 @@ SDGL chapters are short and practical, so the loop is lighter than DDIA's.
 
 📌 **Reading plan:** the README decides what to read. Its Chapters table (Plan column) marks each chapter 📖 read, ✂️ only the listed pages, or ⏭️ skip, and its **What to Learn** list adds CompTIA and Bible sections beside the chapter they extend. Teach only pages in the reading plan.
 
+For reading challenges, cumulative labs and flashcards, use [[DevOps/AI Prompt - DevOps Study Plan#Recall and hands-on practice|Recall and hands-on practice]].
+
 📍 **Resume and planning.** For “continue,” next actions, or progress on DevOps, follow [[DevOps/AI Prompt - DevOps Study Plan|the DevOps study instructions]]. For a Linux-only request, follow the reading plan in [[README]]. For a book preview or reading guide, follow **Preview** below.
 
-When reporting Linux progress, include the current section and printed page, planned-page progress, and the next Linux reading with printed and PDF pages. Include planned CompTIA or Linux Bible reading when it is next within the Linux track.
+When reporting Linux progress, include the current section, printed page, and planned-page progress. Choose the next action or requested list from the [[DevOps/AI Prompt - DevOps Study Plan|DevOps study instructions]]. For an explicitly Linux-only reading request, give the next planned book section with printed and PDF pages.
 
 📝 **Study log.** When the learner reports watching, reading, practicing, reviewing, or correcting a previous report, follow [[Study Log/AI Prompt - Study Log|AI Prompt - Study Log]]. Update the README’s progress fields when the report changes their position.
 
@@ -78,7 +82,7 @@ When planning practice, recall questions, or the next study action after a Nana 
 
 5½. 📘 **Merge into the Linux Handbook (required):** right after the chapter note, merge the chapter's concepts into [[Linux/Linux Handbook/0. Linux Handbook|the Linux Handbook]], following [[Linux/Linux Handbook/AI Prompt - Linux Handbook|AI Prompt - Linux Handbook]]. The same applies after any CompTIA or Bible section from the reading plan. A chapter isn't finished until the Handbook is updated.
 
-6. 🔁 **Recall:** Start a Linux study activity with 3 questions on previous material when recall is due. Check the README and study log for completion and deferrals. Once the learner answers, log it in the Session Log ("Ch.N recall done" plus a short summary of the answers and any corrections), and add anything they got wrong or unsure to **Open Questions**.
+6. 🔁 **Recall:** Start a Linux study activity with 5 questions (3 from the most recent study and 2 from older studied topics) when recall is due. Check the README and study log for completion and deferrals. Once the learner answers, log it in the Session Log ("Ch.N recall done" plus a short summary of the answers and any corrections), and add anything they got wrong or unsure to **Open Questions**.
 
 **Depth target:**
 
