@@ -77,7 +77,23 @@ A **StatefulSet** gives each replica its own stable identity and can give it a p
 
 ### DaemonSet
 
-A **DaemonSet** places a copy of a Pod on each eligible Node. This fits a log collector or a node-level network component such as `kube-proxy` in clusters that deploy it this way. When an eligible Node joins, the controller places a Pod there.
+A **DaemonSet** is a workload controller that keeps one copy of a Pod on each eligible Node. Use it for software that needs to do a job on each machine, such as collecting logs or running a node-level network component like `kube-proxy` in clusters that deploy it this way.
+
+> 💡 **Example · One log collector per Node**
+>
+> Start with Nodes A, B, and C. Each runs one collector. When D joins, the DaemonSet creates a collector Pod for D. When B is removed, Kubernetes cleans up B’s collector Pod. A, C, and D each still have one.
+>
+> 🤖 The placement matters because each collector reads logs from its own Node. Two collectors on A would still leave B’s logs uncollected if B had none.
+
+```mermaid
+flowchart LR
+    Start["A, B, C<br/>One collector each"] -->|D joins| Grow["A, B, C, D<br/>One collector each"]
+    Grow -->|B is removed| Shrink["A, C, D<br/>One collector each"]
+```
+
+A **Deployment** with four replicas asks Kubernetes to maintain four Pods in total. The replica count alone allows two collectors to land on one Node while another has none. If a Node is removed and a replica is lost, the Deployment still aims for four Pods and can replace the lost replica on a remaining Node.
+
+🤖 The DaemonSet’s target count comes from the eligible Nodes. For example, a node selector can limit a collector to Nodes with a particular label. The controller creates a Pod for each matching Node and targets it to that Node. [Kubernetes DaemonSet documentation](https://kubernetes.io/docs/concepts/workloads/controllers/daemonset/)
 
 ### 🧪 Interview Q&A 🤖
 

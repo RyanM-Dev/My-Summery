@@ -1,4 +1,7 @@
-# 🔄 Concurrency vs. Parallelism in Go 
+# 🔄 Concurrency vs. Parallelism in Go
+
+📘 Merged into [[Go/Go Concurrency Handbook/1. Concurrency, Parallelism and Ownership|Concurrency, Parallelism and Ownership]] and [[Go/Go Concurrency Handbook/5. Channels, Select and Timeouts|Channels, Select and Timeouts]]
+
 
 ---
 
@@ -49,24 +52,9 @@ On a **multi-core machine**:
 
 ---
 
-## ⏱️ Context Matters
+## ⏱️ What Overlapping Times Tell You
 
-- Just as **atomicity depends on context**, so does **concurrency and parallelism**.
-    
-- The **context** defines whether operations appear parallel or sequential.
-    
-
-### Example:
-
-If two 1-second tasks complete within a 5-second window:
-
-- In a **5-second context** → we can say they ran **in parallel**.
-    
-
-If the context is only 1 second:
-
-- The same operations would appear to have run **sequentially**.
-    
+Two handlers can be in flight during the same time window while waiting for separate I/O operations. Parallel CPU execution requires actual simultaneous execution. Start and end timestamps alone do not distinguish interleaving from parallel execution.
 
 ---
 
@@ -404,7 +392,7 @@ go handleConnection(conn)
 
 ## 🔄 Goroutines vs. Threads
 
-- **Goroutines are lightweight**: you don’t need to worry about how many you spawn (upfront).
+- **Goroutines are lightweight**. Each still consumes resources and needs an expected lifetime.
     
 - Go's runtime handles:
     
@@ -454,19 +442,23 @@ go handleConnection(conn)
 
 ```go
 select {
-case msg := <-ch1:
+case msg, ok := <-ch1:
+    if ok {
+        fmt.Println(msg)
+    }
 case <-time.After(timeout):
+    fmt.Println("Timed out.")
 }
 ```
 
-- `select` makes Go’s channel-based code **more expressive and adaptable** than lock-based code.
+- A single `time.After` fits this one-shot wait. 🤖 For a fixed stream deadline or a timeout renewed per item, see [[Go/Go Concurrency Handbook/5. Channels, Select and Timeouts|Channels, Select and Timeouts]].
     
 
 ---
 
 ## 🛠️ Memory Access Synchronization (When to Use `sync`)
 
-Go encourages using **channels over mutexes**, but both are available.
+Choose channels when communication and ownership describe the problem. Choose a mutex when callers share a data structure with a short critical section. See [[Go/Go Concurrency Handbook/1. Concurrency, Parallelism and Ownership|Concurrency, Parallelism and Ownership]].
 
 ### 🔹 Use `channels` when:
 

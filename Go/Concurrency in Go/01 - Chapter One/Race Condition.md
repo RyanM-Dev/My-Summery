@@ -1,5 +1,7 @@
-
 # 🛑 Critical Section & Synchronization
+
+📘 Merged into [[Go/Go Concurrency Handbook/2. Data Races, Atomicity and Progress|Data Races, Atomicity and Progress]]
+
 
 A **critical section** is a part of your program that requires **exclusive access** to a shared resource to avoid data races.
 
@@ -8,7 +10,7 @@ A **critical section** is a part of your program that requires **exclusive acces
 ## 🧩 Synchronizing Memory Access Example
 
 The following Go code demonstrates **synchronization** using a `sync.Mutex` to prevent memory access issues:
-(it's not idiomatic Go don't use it)
+Both orders are possible. This example guards each access and illustrates the difference between safe access and observing completion.
 
 ```go
 var memoryAccess sync.Mutex
@@ -38,22 +40,14 @@ memoryAccess.Unlock()
 
 ---
 
-## 🚨 Race Condition Still Exists
+## 🚨 Safe Access and Order
 
-- While we've solved the **data race**, we still have a **race condition**.
-    
-- The order of operations is **non-deterministic**:
-    
-    - We don’t know if the **goroutine** will run first or if the **if-else** block will run first.
-        
-- The **nondeterminism** is only partially narrowed, but not fully resolved.
-    
+The mutex orders the read and write, but either can acquire the lock first. If the requirement is to print the updated value, wait for the worker to finish before reading. An unspecified schedule is a bug when one possible schedule violates a requirement.
+
+🤖 The reservation example in [[Go/Go Concurrency Handbook/2. Data Races, Atomicity and Progress|Data Races, Atomicity and Progress]] forces two synchronized checks to see the last unit and shows how one critical section preserves the inventory rule.
 
 ---
 
-### **Takeaway**: While `sync.Mutex` helps with memory synchronization, it **doesn’t solve all race conditions** — particularly when the **order of execution** is still uncertain.
-
----
 # ⏱️ Performance Cost of Synchronization
 
 Using synchronization techniques like `Lock()` and `Unlock()` ensures **safe memory access**, but it also comes with **performance trade-offs**.
@@ -62,7 +56,7 @@ Using synchronization techniques like `Lock()` and `Unlock()` ensures **safe mem
 
 ## 🐢 Why It Can Slow Things Down
 
-- Every time you call `Lock`, the program **pauses** until it acquires the lock.
+- A contended `Lock` can block that goroutine until the lock becomes available.
     
 - Repeatedly entering and exiting critical sections increases **overhead**.
     
@@ -187,112 +181,11 @@ To avoid deadlocks, **break at least one Coffman Condition**. For example:
 
 ---
 
-## 🧪 Example Code: Simulating Livelock
+## 🧪 Hallway Example
 
-```go
-// Create a condition variable with a mutex for synchronization
-cadence := sync.NewCond(&sync.Mutex{})
+Two people step left together, then step right together. They keep trying alternative directions, yet neither makes progress. A bounded simulation can stop after a fixed number of failed attempts.
 
-// Broadcast cadence signal every 1ms (same rate for all)
-go func() {
-    for range time.Tick(1 * time.Millisecond) {
-        cadence.Broadcast()
-    }
-}()
-
-// Simulate waiting for cadence before taking a step
-takeStep := func() {
-    cadence.L.Lock()
-    cadence.Wait()
-    cadence.L.Unlock()
-}
-
-// Try to move in a direction (left or right)
-tryDir := func(dirName string, dir *int32, out *bytes.Buffer) bool {
-    fmt.Fprintf(out, " %v", dirName)
-
-    // Declare intent to move by incrementing the direction counter
-    atomic.AddInt32(dir, 1)
-
-    takeStep() // wait for cadence
-
-    // If only one person is trying this direction, move successfully
-    if atomic.LoadInt32(dir) == 1 {
-        fmt.Fprint(out, ". Success!")
-        return true
-    }
-
-    takeStep() // failed to move, wait again
-
-    // Undo intent to move (give up on that direction)
-    atomic.AddInt32(dir, -1)
-    return false
-}
-```
-
----
-
-## 🧍 Walk Function (Represents One Person)
-
-```go
-walk := func(walking *sync.WaitGroup, name string) {
-    var out bytes.Buffer
-    defer func() { fmt.Println(out.String()) }()
-    defer walking.Done()
-
-    fmt.Fprintf(&out, "%v is trying to scoot:", name)
-
-    // Try up to 5 times to step left or right
-    for i := 0; i < 5; i++ {
-        if tryLeft(&out) || tryRight(&out) {
-            return
-        }
-    }
-
-    // Give up after 5 failed attempts
-    fmt.Fprintf(&out, "\n%v tosses her hands up in exasperation!", name)
-}
-```
-
----
-
-## 🧍‍♀️🧍‍♀️ Launch Two People Simultaneously
-
-```go
-var peopleInHallway sync.WaitGroup
-peopleInHallway.Add(2)
-
-go walk(&peopleInHallway, "Alice")
-go walk(&peopleInHallway, "Barbara")
-
-peopleInHallway.Wait()
-```
-
----
-
-## 🖨️ Output
-
-```
-Alice is trying to scoot: left right left right left right left right left right
-Alice tosses her hands up in exasperation!
-Barbara is trying to scoot: left right left right left right left right left right
-Barbara tosses her hands up in exasperation!
-```
-
-> Alice and Barbara keep switching directions at the same cadence, **blocking each other endlessly**.
-
----
-
-## 🎯 Key Takeaways
-
-- **Livelocks occur when concurrent processes try to avoid conflict (like a deadlock), but without coordination.**
-    
-- The processes are _active_, but their efforts are **futile** — the program doesn’t move forward.
-    
-- **Difficult to detect**: CPU usage may appear normal, logs may be active — but nothing productive is happening.
-    
-- Livelocks are a type of **starvation**, where processes are denied progress over time.
-    
+🤖 To demonstrate this reliably, use a barrier to align both participants’ decisions. A periodic tick can vary their interleaving and must have a shutdown path if it drives a long-running helper. See [[Go/Go Concurrency Handbook/2. Data Races, Atomicity and Progress|Data Races, Atomicity and Progress]] for the distinction between livelock and a blocked wait.
 
 ---
 
@@ -304,7 +197,7 @@ Barbara tosses her hands up in exasperation!
 
 **Starvation** occurs when a concurrent process **cannot access the resources it needs** to perform its work. As a result, it either works inefficiently — or not at all.
 
-- In **livelock**, _all_ processes are equally starved, doing no real work.
+- In **livelock**, the affected participants repeatedly act without accomplishing their work.
     
 - In **starvation**, _some_ processes may dominate access to resources, **blocking others unfairly**.
     
@@ -368,16 +261,13 @@ Polite worker was able to execute 289777 work loops.
 Greedy worker was able to execute 471287 work loops
 ```
 
-> Even though both simulate the **same total work time** (3ns per loop), the greedy worker **monopolizes the shared lock**, starving the polite worker.
+> This is one illustrative outcome from the book. Sleep and lock timings vary, and both workers made progress in this run.
 
 ---
 
 ## 🎯 Key Observations
 
-- **Both workers do the same amount of work**, but the greedy one gets almost **2× more done**.
-    
-- This isn’t due to faster code — it’s because the **greedy worker holds the lock longer**, preventing the polite one from accessing the resource.
-    
+The example compares one longer acquisition with three shorter acquisitions. Throughput also includes scheduling and synchronization costs. To demonstrate starvation, inspect whether a worker is repeatedly denied progress, using wait duration and completed operations as evidence.
 
 ---
 

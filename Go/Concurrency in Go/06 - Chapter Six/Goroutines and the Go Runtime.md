@@ -1,5 +1,7 @@
 # ⚙️ Goroutines and the Go Runtime
 
+📖 Planned reading, printed pp. 197–212 [PDF 211–226]. This source has been audited for handbook note 13. Go 1.27.1 linux/amd64 is the observed runtime for the checks below.
+
 > **Book:** *Concurrency in Go: Tools and Techniques for Developers*, Katherine Cox-Buday, Ch. 6  
 > **Focus:** How the Go runtime schedules goroutines and why its implementation details should inform, but not dictate, application design.
 
@@ -34,15 +36,13 @@ flowchart LR
 
 ## 🧺 Work Stealing
 
-When a processor has no local runnable work, the scheduler can look for work elsewhere, including other processor queues. This helps balance runnable goroutines across available execution resources. Stealing concerns scheduling efficiency; it does not guarantee a specific goroutine order or fairness contract for application code.
-
-The book distinguishes stealing tasks from stealing continuations. In practical terms, scheduler work distribution should remain invisible to most application logic: synchronization, ownership, and ordering must be expressed with channels, locks, atomics, or other documented mechanisms.
+🤖 In the Go 1.27.1 source, `findRunnable` can look for local or global work, poll the network and try stealing from other Ps. Under the conditions in `stealWork`, `runqsteal` can take a batch from another P’s runnable queue, put remaining stolen work on its local queue and return one runnable goroutine. These are implementation details. Use documented synchronization for ordering. [Go 1.27.1 runtime source](https://github.com/golang/go/blob/go1.27.1/src/runtime/proc.go)
 
 ## 🔀 Tasks and Continuations
 
-A task is work that can be executed. A continuation is the remaining work after a point where execution pauses or yields. Runtime schedulers can represent and move runnable work in different ways. These concepts help explain why goroutines can be suspended and resumed without requiring a dedicated OS thread for each one.
+In the book’s comparison, a scheduler may move a forked task or the continuation of the parent after the fork. The distinction explains different ways to distribute work. In Go 1.27.1 the run queues hold runnable goroutines, which may have just started or may be resuming. Application code does not control which one another P may steal.
 
-For application authors, the key lesson is not to depend on a particular internal representation. A channel send, mutex acquisition, timer, syscall, or preemption point may affect when work can run. Correctness must not rely on “this goroutine probably runs next.”
+🤖 The book’s discussion of CPU loops with limited preemption is historical. Go added asynchronous preemption in 1.14. A CPU loop still needs to check cancellation when the application requires it to stop. Scheduling another goroutine and canceling a calculation are separate operations. [Go 1.14 runtime changes](https://go.dev/doc/go1.14#runtime)
 
 ## 🎚️ `GOMAXPROCS` and Parallel Execution
 
@@ -87,50 +87,18 @@ The runtime exposes diagnostics through `runtime/pprof`, execution traces, and `
 | Stack growth | Goroutine stacks adjust to needs | Goroutines are cost-free |
 | Preemption | Runtime can make progress despite long-running code | Every critical section can ignore synchronization |
 
-## 🧪 Practical Example: CPU Work With Explicit Bounds
+## 🤖 Trace a Finite CPU Workload
 
-```go
-func sumSquares(ctx context.Context, values []int, workers int) (int64, error) {
-	if workers < 1 {
-		return 0, fmt.Errorf("workers must be positive")
-	}
-	jobs := make(chan int)
-	partials := make(chan int64, workers)
-	var wg sync.WaitGroup
+From `Go/Go Concurrency Handbook/Examples/`, capture `TestCPUWorkload`. The test releases two workers to sum finite ranges under `GOMAXPROCS(1)`, marks two `cpu batch` regions and joins the workers. Each writes one private result slot that the caller reads after the join.
 
-	for range workers {
-		wg.Add(1)
-		go func() {
-			defer wg.Done()
-			var subtotal int64
-			for value := range jobs {
-				select {
-				case <-ctx.Done():
-					return
-				default:
-					subtotal += int64(value) * int64(value)
-				}
-			}
-			partials <- subtotal
-		}()
-	}
-
-	go func() {
-		defer close(jobs)
-		for _, value := range values {
-			select { case jobs <- value: case <-ctx.Done(): return }
-		}
-	}()
-	go func() { wg.Wait(); close(partials) }()
-
-	var total int64
-	for partial := range partials { total += partial }
-	if err := ctx.Err(); err != nil { return 0, err }
-	return total, nil
-}
+```bash
+go test -run '^TestCPUWorkload$' -trace /tmp/go-concurrency-cpu.trace .
+go tool trace /tmp/go-concurrency-cpu.trace
 ```
 
-The worker count is an application resource policy. The scheduler makes runnable goroutines execute; it does not choose the correct pool size for the workload. For CPU-bound work, start with a limit informed by `GOMAXPROCS`, then benchmark. For I/O-bound work, tune against downstream limits and latency.
+Look for each worker moving from runnable, meaning ready to execute, to running. In the Go 1.27.1 trace both labeled worker regions ran on the single available P, one after the other. The trace is an observation of this run and workload. The installed distribution lacked the prebuilt trace executable, so the editor compiled `cmd/trace` from the installed Go sources and used its parsed event output. [runtime/trace](https://pkg.go.dev/runtime/trace)
+
+For profile interpretation and the Go 1.27 leak profile, see the [[Go/Go Concurrency Handbook/Editorial References/Appendix A - Concurrency Diagnostics|Appendix A editorial reference]].
 
 ## 🗂️ A Mental Model for Scheduling
 
@@ -203,4 +171,3 @@ This model supports reasoning about throughput and blocked work. It does not rep
 - [Go runtime package](https://pkg.go.dev/runtime)
 - [Go race detector](https://go.dev/doc/articles/race_detector)
 - [Go diagnostics](https://go.dev/doc/diagnostics)
-

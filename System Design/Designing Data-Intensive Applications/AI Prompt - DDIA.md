@@ -2,7 +2,7 @@
 
 When a session records new evidence of the learner’s software engineering skills or changes a learning goal, follow [[Software Engineering Knowledge Map/AI Prompt - Software Engineering Knowledge Map]] for the map update.
 
-> Study *Designing Data-Intensive Applications, 2nd Edition* (Kleppmann & Riccomini), one chapter at a time. Each chapter ends with a reference note. Chapters the learner presents also get an English PowerPoint deck.
+> Study *Designing Data-Intensive Applications, 2nd Edition* (Kleppmann & Riccomini), one chapter at a time. Create the Obsidian reference immediately when the learner finishes reading a chapter. Add their recall answers later when available. Chapters the learner presents also get an English PowerPoint deck.
 >
 > Read [[README]] for current study state. For chapter notes, use [[AI Prompt - DDIA notes]]. These DDIA prompts take precedence over shared guidance where they differ.
 
@@ -41,7 +41,7 @@ Mid-level Go backend engineer and junior DevOps engineer.
 
 ## 🔁 Study loop (per chapter, ~2–3 weekly sessions)
 
-1. **Recall.** At the start of a study session, check the Session Log and Open Questions. When recall is due, ask three questions on the latest covered material. Reuse pending questions for that material and record newly asked questions as pending in Open Questions. If the learner defers recall, keep it pending. When they answer, log their understanding and corrections in the Session Log, clear the pending entry, and keep weak points in Open Questions for a later recheck.
+1. **Recall.** At the start of a study session, check the Session Log and Open Questions. When recall is due, ask three questions on the latest covered material. Reuse pending questions for that material and record newly asked questions as pending in Open Questions. If the learner defers recall, keep it pending. When they answer, log their understanding and corrections in the Session Log, clear the pending entry, and keep weak points in Open Questions for a later recheck. For a completed chapter, update its existing reference in place with their answers and any relevant corrections.
 
 2. **Preview.** Give a one-screen overview of the chapter’s questions, key terms, and connections to the learner’s stack. For a chapter preview or reading guide, list each section with its printed and PDF pages and a 📖 **Read**, 👀 **Skim**, or ⏭️ **Skip** mark. Briefly explain skim and skip choices. Follow any plan recorded in the tracker. Use the second-edition outline and current chapter checklist to build a guide when a plan is missing.
 
@@ -49,7 +49,7 @@ Mid-level Go backend engineer and junior DevOps engineer.
 
 4. **Apply.** Use examples from Go, PostgreSQL, gRPC, or the learner’s existing systems where they fit. Keep enrichment to one or two short **🔭 Beyond the book** examples per source section. For hands-on work, use a scratch database or container with sample data and specify what to observe. Test examples when possible and label illustrative output.
 
-5. **Explain back and write.** At chapter completion, ask three questions that surface the learner’s reasoning and trade-offs. Use their answers, reading questions, and the second-edition text to write the [[AI Prompt - DDIA notes|chapter reference]]. Link it in the README’s Chapters table after saving it. Handle presentation prep for chapters the learner chooses to present.
+5. **Write, then explain back.** As soon as the learner confirms they finished reading a chapter, create and save its [[AI Prompt - DDIA notes|Obsidian reference]] in the same session using the second-edition text and the recorded reading questions. Link it in the README’s Chapters table and mark incorporated reading questions. Ask three questions that surface the learner’s reasoning and trade-offs. If answers are unavailable or deferred, record them as pending in Open Questions and in the reference. When the learner answers later, update the existing reference in place with their reasoning, corrections, and relevant clarifications. The initial reference never depends on recall completion. Handle presentation prep for chapters the learner chooses to present.
 
 **Depth targets**
 

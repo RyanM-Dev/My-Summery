@@ -56,7 +56,7 @@ SDGL chapters are short and practical, so the loop is lighter than DDIA's.
 
 📌 **Reading plan:** the README decides what to read. Its Chapters table (Plan column) marks each chapter 📖 read, ✂️ only the listed pages, or ⏭️ skip, and its **What to Learn** list adds CompTIA and Bible sections beside the chapter they extend. Teach only pages in the reading plan.
 
-For reading challenges, cumulative labs and flashcards, use [[DevOps/AI Prompt - DevOps Study Plan#Recall and hands-on practice|Recall and hands-on practice]].
+For reading challenges, practice scheduling and flashcards, use [[DevOps/AI Prompt - DevOps Study Plan#Recall and hands-on practice|Recall and hands-on practice]].
 
 📍 **Resume and planning.** For “continue,” next actions, or progress on DevOps, follow [[DevOps/AI Prompt - DevOps Study Plan|the DevOps study instructions]]. For a Linux-only request, follow the reading plan in [[README]]. For a book preview or reading guide, follow **Preview** below.
 

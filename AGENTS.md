@@ -8,6 +8,10 @@ Keep necessary, secret-free operational records under Private/DevOps/ only. Chec
 
 Read and follow `/home/ryan/.codex/RTK.md`.
 
+## Study scheduling
+
+For general study recommendations, time budgets and cross-project planning, use [[Study/AI Prompt - Study Orchestrator]]. For named projects and in-project continuation follow their own prompts directly.
+
 ## Technical notes and study guides
 
 Before producing study notes, read the shared general and teaching prompts in `AI Prompt/`. Topic, course, and project prompts live in the directory they govern, named `AI Prompt - {topic or project}.md`. Always look in the target note's directory first, then walk through its parent directories up to the vault root to find applicable prompts. Read both the local project prompt and relevant parent topic or course prompts; the most specific prompt takes precedence when instructions conflict. Do not assume project prompts are stored centrally in `AI Prompt/`.

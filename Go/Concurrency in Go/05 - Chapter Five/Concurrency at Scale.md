@@ -1,5 +1,7 @@
 # 🌐 Concurrency at Scale
 
+📖 Planned reading, printed pp. 147–194 [PDF 161–208]. This source has been audited for handbook notes 9–11. The examples below are editorial checks.
+
 > **Book:** *Concurrency in Go: Tools and Techniques for Developers*, Katherine Cox-Buday, Ch. 5  
 > **Focus:** Compose goroutines and channels into operations that remain understandable under delay, failure, and load.
 
@@ -19,8 +21,8 @@ flowchart LR
     W1 --> A[Result or error]
     W2 --> A
     W3 --> A
-    A --> H[Health signal / heartbeat]
-    A --> R
+    W1 --> H[Health signal to supervisor]
+    A --> O[Return chosen outcome]
 ```
 
 ## 🚦 Error Propagation
@@ -29,27 +31,25 @@ Concurrent work creates multiple possible failure points. Decide which errors ar
 
 Wrap errors with operation context while preserving their identity for `errors.Is` and `errors.As`. Avoid logging the same failure at every layer: add context as errors move upward, then log once at the boundary that owns the decision.
 
-```go
-// Example: return one result per worker and let the caller decide policy.
-type Result struct {
-	Value string
-	Err   error
-}
+🤖 The application-layer example below adds operation context and keeps the parser error available to `errors.Is` and `errors.As`. It reuses `parseCount` from the [[Go/Go Concurrency Handbook/7. Pipelines and Stage Errors|pipeline example]].
 
-func lookup(ctx context.Context, id string) Result {
-	value, err := queryReplica(ctx, id)
+```go
+func loadDeviceCount(value string) (int, error) {
+	count, err := parseCount(value)
 	if err != nil {
-		return Result{Err: fmt.Errorf("query replica for %q: %w", id, err)}
+		return 0, fmt.Errorf("load device count: %w", err)
 	}
-	return Result{Value: value}
+	return count, nil
 }
 ```
+
+`TestServicePreservesErrorCause` verifies both classification through `strconv.ErrSyntax` and the wrapped `*strconv.NumError` details. [Go errors](https://pkg.go.dev/errors)
 
 With multiple failures, “first error wins” can hide useful diagnostics. Conversely, collecting every error may be wasteful when one failure makes the whole operation pointless. Make that policy explicit.
 
 ## ⏱️ Timeouts and Cancellation
 
-A timeout is a deadline on how long a caller is willing to wait. Cancellation is a signal that work should stop. In Go, `context.Context` carries cancellation and deadlines through API boundaries; it does not forcibly terminate a goroutine. Every blocking operation must observe the context or have another unblocking path.
+A timeout is an allowed duration. A deadline is the time by which the caller needs the operation to finish. Cancellation is a signal that work should stop. In Go, `context.Context` carries cancellation and deadlines through API boundaries; it does not forcibly terminate a goroutine. Every blocking operation must observe the context or have another unblocking path.
 
 ```go
 func fetch(ctx context.Context, client *http.Client, url string) (*http.Response, error) {
@@ -65,6 +65,8 @@ func fetch(ctx context.Context, client *http.Client, url string) (*http.Response
 }
 ```
 
+The caller that receives a successful `*http.Response` owns closing its body. If a worker cannot hand off the response, the worker still owns the body.
+
 Create derived contexts near the operation that owns the deadline and always call the returned cancel function. Do not store contexts in structs or pass `nil`; pass them explicitly as the first parameter. A canceled context is cooperative: CPU loops should periodically check `ctx.Err()`, and channel sends/receives should select on `ctx.Done()`.
 
 ```go
@@ -72,12 +74,19 @@ ctx, cancel := context.WithTimeout(parent, 800*time.Millisecond)
 defer cancel()
 
 select {
-case result := <-results:
+case result, ok := <-results:
+	if !ok {
+		return zero, fmt.Errorf("result stream closed without a value")
+	}
 	return result, nil
 case <-ctx.Done():
 	return zero, fmt.Errorf("wait for result: %w", ctx.Err())
 }
 ```
+
+🤖 The service checks exercise parent cancellation, a child’s own deadline and an earlier parent deadline. Each intermediate API passes its caller’s context. Cancellation is followed by a worker join. For a group where one failure invalidates its siblings, `errgroup.WithContext` signals cancellation on the first non-nil error and `Wait` still joins. [context](https://pkg.go.dev/context) · [errgroup](https://pkg.go.dev/golang.org/x/sync/errgroup)
+
+See the [[Go/Go Concurrency Handbook/Editorial References/Chapter 4 - Tee, Bridge, Queuing and Context|Chapter 4 context and queue checks]] for the full admission example.
 
 ## 💓 Heartbeats
 
@@ -85,11 +94,15 @@ A heartbeat is a periodic signal that a long-running worker is still alive or ma
 
 Use a ticker with a clear stop path. The supervisor should define what a missed heartbeat means and whether the worker can be safely restarted. In distributed systems, heartbeat intervals must account for scheduling pauses and network jitter to avoid mistaking a slow process for a dead one.
 
+🤖 A pulse on a time interval can establish that an idle worker still has a functioning heartbeat loop. A progress pulse tied to completed work tells a different story. A monitor interprets silence alongside the interval, workload and its own deadline. The example uses a one-slot pulse channel with nonblocking sends so slow monitoring cannot stall the sender. `TestHeartbeatOfIdleWorker` observes a pulse at one virtual second and checks output closure after owner cancellation.
+
 ## 🪞 Replicated Requests
 
 Replicated requests send equivalent work to more than one independent backend, often returning the first acceptable response. This can reduce tail latency when one replica is slow, but increases load and can amplify an outage if used without limits.
 
 Only duplicate operations that are safe to repeat. Reads are often repeatable; writes may need an idempotency key or deduplication. Cancel losing requests after obtaining a result, while remembering cancellation is cooperative and may not retract work already accepted by a remote service.
+
+🤖 In the checked policy, the first observed successful reply wins. A failure is collected while the other replicas can still succeed. When all fail, the errors are joined. The coordinator cancels outstanding replicas and joins before returning. The result channel has one slot per replica, with each replica publishing at most once, so a late reply can finish even after the consumer has selected a winner. Replicas must honor cancellation for the join to end promptly. [Go errors](https://pkg.go.dev/errors)
 
 ## 🚥 Rate Limiting
 
@@ -104,60 +117,23 @@ The token bucket is a common model: tokens accrue up to a capacity, and each ope
 | Queue capacity | Waiting work | Bounded channel / explicit queue |
 | Deadline | Time spent waiting | `context.WithTimeout` |
 
+🤖 The checked teaching bucket starts with two permits and replenishes one per virtual second. The third admission waits for refill. A later waiting admission returns `context.Canceled` when its context is canceled, and an already canceled call consumes no permit. For a reusable token bucket, `rate.Limiter.Wait(ctx)` supports cancellation and deadline-aware admission. [Token-bucket limiter](https://pkg.go.dev/golang.org/x/time/rate)
+
 ## 🩹 Healing Unhealthy Goroutines
 
 Supervision means observing worker health and deciding how to recover. A restart is useful only if the cause is transient and restarting does not repeat a harmful side effect indefinitely. Add backoff and jitter, cap retries, and distinguish permanent errors from temporary ones.
 
 Go does not provide a universal supervisor abstraction. Design one around ownership: who starts the worker, who observes its exit, who cancels siblings, and who closes shared channels? A panic should not be treated as an ordinary error; recover only at a deliberate goroutine boundary when the process can safely continue, and preserve diagnostic information.
 
-## 🧪 Practical Pattern: Bounded, Cancellable Workers
+## 🤖 Editor Checks for Recovery and Admission
 
-```go
-func Map[T any, U any](ctx context.Context, inputs []T, workers int, fn func(context.Context, T) (U, error)) ([]U, error) {
-	if workers < 1 {
-		return nil, fmt.Errorf("workers must be positive")
-	}
-	ctx, cancel := context.WithCancel(ctx)
-	defer cancel()
+The supervisor example in `Go/Go Concurrency Handbook/Examples/service_test.go` waits one virtual second after a simulated worker failure and starts one replacement. Canceling the owner while that worker runs releases the worker and stops the supervisor. Cancellation during the restart delay prevents the replacement from starting. The example retries simulated transient errors. Real recovery also needs a classification policy, bounded attempts or elapsed time, and safe handling of side effects.
 
-	type item struct { index int; value T }
-	type result struct { index int; value U; err error }
-	jobs := make(chan item)
-	results := make(chan result)
-	var wg sync.WaitGroup
+For an example of a bounded worker group with interruptible intake, forwarding and an explicit join, use the [[Go/Go Concurrency Handbook/8. Fan-Out, Fan-In and Tee|fan-in tests]]. The coordinator owns cancellation and waits before returning on failure.
 
-	for range workers {
-		wg.Add(1)
-		go func() {
-			defer wg.Done()
-			for job := range jobs {
-				value, err := fn(ctx, job.value)
-				select {
-				case results <- result{job.index, value, err}:
-				case <-ctx.Done(): return
-				}
-			}
-		}()
-	}
-	go func() {
-		defer close(jobs)
-		for i, value := range inputs {
-			select { case jobs <- item{i, value}: case <-ctx.Done(): return }
-		}
-	}()
-	go func() { wg.Wait(); close(results) }()
-
-	output := make([]U, len(inputs))
-	for r := range results {
-		if r.err != nil { cancel(); return nil, r.err }
-		output[r.index] = r.value
-	}
-	if err := ctx.Err(); err != nil { return nil, err }
-	return output, nil
-}
+```bash
+go test -race -v -timeout 15s -run '^Test(Service|Replicated|AllReplicas|Heartbeat|RateAdmission|Supervisor|RequestCancellation|ChildHonors)'
 ```
-
-This example illustrates bounded concurrency and cooperative cancellation. Production implementations should carefully define partial-result behavior, preserve all desired errors, and test cancellation while workers are blocked. For standard structured task coordination, consider `golang.org/x/sync/errgroup` with a concurrency limit.
 
 ## ⚖️ Book Pattern and Current Go Practice
 
@@ -245,4 +221,3 @@ sequenceDiagram
 - [Go `context` package](https://pkg.go.dev/context)
 - [Go rate limiter package](https://pkg.go.dev/golang.org/x/time/rate)
 - [Go `errgroup` package](https://pkg.go.dev/golang.org/x/sync/errgroup)
-

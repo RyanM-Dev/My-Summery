@@ -17,6 +17,7 @@ mindmap
         🟡 Resolve symbolic links
         🟡 Shell scripting basics
         🟡 Explain Kubernetes components
+        🟡 Set up local Kubernetes
       🚀 Delivery and operations
         🟡 Git to CI to container image
         🟡 SSH access and firewall exposure
@@ -29,7 +30,7 @@ mindmap
     💻 Go and services
       🟡 Trace a gRPC request
       🟡 Configure a Go MQTT client
-      ⚪ Cancel a blocked goroutine
+      🟡 Cancel a blocked goroutine
     📡 Messaging and IoT
       🟡 Publish and observe device messages
       🟡 Validate incoming messages
@@ -37,6 +38,10 @@ mindmap
     🗃️ Data systems
       🟢 Distinguish OLTP and OLAP workloads
       🟡 Query a relational database
+      🟡 Read latency percentiles
+      🟡 Explain scalability trade-offs
+      🟡 Explain fault tolerance
+      🟡 Explain maintainability
       ⚪ Diagnose a slow query
     🧪 Quality and collaboration
       🟡 Run a Go service check
@@ -51,7 +56,7 @@ Your recorded foundation is Go backend development with gRPC, relational databas
 | Track | Outcome | Current evidence of direction |
 | --- | --- | --- |
 | **1 · Platform engineering** | 🤖 Give a developer a repeatable way to build, deploy and check a service. | First priority confirmed by the learner on 2026-12-02. |
-| Supporting track · DevOps | Deploy and operate a service. Build Linux and scripting depth where the work calls for it. | [[DevOps/DevOps Study Plan\|DevOps study plan]] · [[Linux/The Software Developer’s Guide to Linux/README#🐚 Shell Scripting Track\|Linux scripting track]] |
+| Supporting track · DevOps | Deploy, troubleshoot and recover a service independently. Reinforce Linux and delivery skills through operational work and complete a local project before leaving Kubernetes. | [[DevOps/DevOps Study Plan\|DevOps study plan]] · [[Linux/The Software Developer’s Guide to Linux/README#🐚 Shell Scripting Track\|Linux scripting track]] |
 | Go backend and IoT | Take a device message from the broker through validation into observable backend state. | [MQTT practice tracker][mqtt], lessons 4–6 |
 | Data systems | Explain operational and analytical workloads and use their different requirements to reason about data design. | [[System Design/Designing Data-Intensive Applications/README#🗓️ Session Log\|DDIA reading and recall]] |
 
@@ -81,7 +86,7 @@ The Linux and delivery rows below record your current foundation. These three ta
 | --- | --- | --- | --- | --- |
 | Configure a Go client and establish an MQTT 5 connection | 🟡 Familiar, tested course implementation | Backend · working | Nov 14 · learner reported testing typed configuration and connection, lessons 2–3. [Practice tracker][mqtt] | Change the broker address and distinguish a configuration error from a connection failure. |
 | Choose a key and representation for a device lookup | ⚪ Unassessed | Backend · working | Nov 26 · device-view store implemented, rationale unrecorded. [Practice tracker][mqtt] | Explain key choice, lookup cost and ownership of the stored value. |
-| Stop a goroutine when its caller cancels | ⚪ Unassessed | Backend · working | [[Go/Concurrency in Go/README\|Concurrency guide]] covers cancellation. MQTT lesson 7 is pending. | Show how a blocked receive or send exits. |
+| Stop a goroutine when its caller cancels | 🟡 Familiar, reading | Backend · working | Dec 8 · read through printed p. 120, including cancellation during blocked sends and receives in the or-done pattern. [[Go/Concurrency in Go/README\|Reading checkpoint]]. MQTT lesson 7 is pending. | Show how a blocked receive or send exits. |
 | Trace a synchronous service request across a gRPC boundary | 🟡 Familiar, recorded background | Backend · working | [[System Design/Designing Data-Intensive Applications/AI Prompt - DDIA#👤 Learner profile\|Profile]] identifies synchronous gRPC services as established experience. | Trace the reference client → Order → payment adapter → Payment. Identify who owns the deadline and where the caller sees an error. [[Go/gRPC Microservices in Go - Refactored/README\|Project]] |
 | Validate inbound device messages and dispatch accepted input | 🟡 Familiar, implementation in progress | Backend · working | Nov 26 · contracts and validation in place, store and service implemented. Receive-loop wiring and broker demonstration pending. [Practice tracker][mqtt] | Send one valid message and one invalid message. Explain which can change the device view. |
 
@@ -92,6 +97,10 @@ The Linux and delivery rows below record your current foundation. These three ta
 | Query a relational database | 🟡 Familiar, recorded background | Data · working | [[System Design/Designing Data-Intensive Applications/AI Prompt - DDIA#👤 Learner profile\|Profile]] records PostgreSQL and MySQL experience. | Walk through a query you wrote and explain its joins. |
 | Model a sale and its device relationship | ⚪ Unassessed | Data · working | Specific schema decision open. | Show the key and constraint that preserve the relationship. |
 | Diagnose a slow query using its execution plan | ⚪ Unassessed | Data · open | No attributable plan analysis located in the reviewed records. | Compare estimated and actual rows for one query. |
+| Interpret response-time percentiles and tail latency | 🟡 Familiar, reading | Data / operations · working | Dec 19 · learner confirmed reading all of DDIA Ch.2, including percentile computation, performance metrics, and tail latency. Application unassessed. [[System Design/Designing Data-Intensive Applications/README#🗓️ Session Log\|DDIA session 11]] | Explain why p99 can matter when a request calls several backend services. |
+| Identify appropriate load metrics and explain scaling trade-offs | 🟡 Familiar, reading | Data · working | Dec 19 · reported completing DDIA Ch.2, including scalability and resource trade-offs. [[System Design/Designing Data-Intensive Applications/README#🗓️ Session Log\|DDIA session 11]] | Compare scaling up and scaling out for a growing vending fleet. |
+| Explain fault tolerance and correlated failures | 🟡 Familiar, reading | Data / operations · working | Dec 19 · confirmed Ch.2 complete, including hardware and software faults and redundancy. [[System Design/Designing Data-Intensive Applications/README#🗓️ Session Log\|DDIA session 11]] | Explain why replicated instances may fail on the same input. |
+| Reason about operability, simplicity, and evolvability | 🟡 Familiar, reading | Data / operations · working | Dec 19 · reported reading maintainability through the chapter summary. [[System Design/Designing Data-Intensive Applications/README#🗓️ Session Log\|DDIA session 11]] | Explain how a service design supports operations and later changes. |
 | Distinguish an operational write from an analytical query | 🟢 Working for this comparison | Data · working | Nov 21 · three valid OLTP/OLAP differences in recall. Bulk ETL writes and latency versus throughput needed clarification. [[System Design/Designing Data-Intensive Applications/README#🗓️ Session Log\|DDIA recall]] | Explain why a dashboard scan can interfere with checkout traffic. |
 | Publish and observe a simulated device message | 🟡 Familiar, tested practice | IoT · working | Nov 15 · learner tested publish/subscribe and the simulator with personal edits. [Practice tracker][mqtt] | Change the subscription and predict which device messages arrive. |
 | Handle redelivery after a device reconnects | ⚪ Unassessed | IoT · working | Recovery experiments are later lessons. [Practice tracker][mqtt] | Explain the guarantee first, then demonstrate whether processing the same event twice repeats a side effect. |
@@ -102,9 +111,10 @@ The Linux and delivery rows below record your current foundation. These three ta
 | Skill | Current | 🤖 Target | Evidence | 🤖 Next check |
 | --- | --- | --- | --- | --- |
 | Choose whether to reload, restart, enable or start a service | 🟢 Working for the conceptual decision | Linux · working | Nov 17 recall, logged Nov 18 · distinguished all four operations and host versus container PID 1. [[Linux/The Software Developer’s Guide to Linux/README#🗓️ Session Log\|SDGL log]] | Choose an operation after a config edit and another for boot persistence. |
-| Explain how a symbolic link resolves | 🟡 Familiar | Linux · working | Nov 19 · investigated a relative target. Dec 3 explain-back · described using a stable config pathname and predicted that a hard link survives removal of the original name. [[Linux/The Software Developer’s Guide to Linux/README#🗓️ Session Log\|SDGL log]] | Predict what happens after moving the link to another directory. |
+| Explain how a symbolic link resolves | 🟡 Familiar | Linux · working | Nov 19 · investigated a relative target. Dec 3 explain-back · described using a stable config pathname and predicted that a hard link survives removal of the original name. [[Linux/The Software Developer’s Guide to Linux/README#🗓️ Session Log\|SDGL log]] Also reported finishing *Linking Files*, covering inodes and both link types. [[Linux/The Software Developer’s Guide to Linux/Study Log/Study Sessions#Date not reported — CompTIA Linking Files completed\|CompTIA study record]] | Predict what happens after moving the link to another directory. |
 | Write a robust shell entrypoint | 🟡 Familiar with scripting basics | DevOps · working | [[Linux/The Software Developer’s Guide to Linux/AI Prompt - SDGL#👤 Learner profile\|Explicit self-assessment]] and shell practice goal. | Pass an argument containing spaces and preserve the child process exit status. |
-| Explain the roles of Kubernetes components | 🟡 Familiar | DevOps · working | Dec 1 · watched episode 126 and supplied rough notes. Practice and review unreported. [[Linux/The Software Developer’s Guide to Linux/Study Log/Study Sessions\|Study record]] | Explain who selects the node and who starts the containers there. |
+| Explain the roles of Kubernetes components | 🟡 Familiar | DevOps · working | Dec 24 · Identified scheduler, Service and per-node coverage. On retry identified StatefulSet, Secret and ConfigMap and distinguished separate storage. PV and PVC still need review. [[Linux/The Software Developer’s Guide to Linux/Study Log/Study Sessions#2026-12-24 — Kubernetes recall\|Recall record]]. | Explain how a replacement Pod gets its data back and who starts its containers. |
+| Start and inspect a local Kubernetes cluster | 🟡 Familiar | DevOps · working | Dec 24 · Restarted Minikube, installed standalone kubectl with guidance and verified kvm-lab Ready and client v1.37.0. [[Linux/The Software Developer’s Guide to Linux/Study Log/Study Sessions#2026-12-24 — Kubernetes recall\|Practice record]]. | Inspect system Pods and explain their status. |
 | Isolate a DNS, socket or port-exposure problem | ⚪ Unassessed for diagnosis | Linux · working | [[Linux/The Software Developer’s Guide to Linux/README#✅ What You Already Know\|Tracker]] lists DNS, ports and firewall concepts. | Show the observation that distinguishes name resolution from TCP reachability. |
 | Deliver a change through Git, CI and a container build | 🟡 Familiar, recorded background | DevOps · working | [[Linux/The Software Developer’s Guide to Linux/AI Prompt - SDGL#👤 Learner profile\|Profile]] records all three. Jenkins episodes 106–108 and AWS were deferred. [[Linux/The Software Developer’s Guide to Linux/Study Log/Study Sessions\|Study record]] | Trace a real commit → CI run → image → deployment. Identify the stages you operated. |
 | Recover a failed rollout using logs and health signals | ⚪ Unassessed | DevOps · working | Independent rollout and recovery example open. | Show which signal justified rollback and how you checked recovery. |
@@ -128,6 +138,7 @@ The Linux and delivery rows below record your current foundation. These three ta
 
 1. **DevOps — Kubernetes.** Follow the current phase in the [[DevOps/DevOps Study Plan|DevOps study plan]].
 2. **Backend — one end-to-end Go message.** Resume MQTT lesson 6, step 4. Connect the receive loop to the device-view service. Done when an accepted message updates the expected device and you can explain what happened. Track the outstanding lesson 5 broker demonstration separately. [Practice tracker][mqtt]
-3. **Data systems — workload trade-offs.** Resume the pending DDIA recall on pp. 7–9. Done when you can explain why analysts use a warehouse and distinguish ETL from ELT on one example. [[System Design/Designing Data-Intensive Applications/README|DDIA tracker]]
+3. **Data systems — Chapter 3.** Resume DDIA at printed p. 69 (PDF p. 93), in The Object-Relational Mismatch. The Chapter 2 reference is saved and its recall answers are deferred. Chapter 1 reading and recall remain deferred. [[System Design/Designing Data-Intensive Applications/README|DDIA tracker]]
+4. **Go concurrency — Katherine Cox-Buday, *Concurrency in Go*.** As of 2026-12-08, chapters 1–3 are read and chapter 4 is read through printed p. 120 [PDF 134], at the opening of tee. **Still to read:** the rest of chapter 4, chapters 5–6 and Appendix A. Resume at printed p. 121 [PDF 135]. [[Go/Concurrency in Go/README|Book tracker]] · [[Go/Concurrency in Go/Go Concurrency Handbook Sprints|Whole-book reference sprints]]
 
 [mqtt]: <../../../Code/robot-market/mqtt-5-learning/PROGRESS.md>

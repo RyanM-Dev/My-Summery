@@ -1,6 +1,9 @@
-# ⚛️ Atomicity 
+# ⚛️ Atomicity
 
-**Atomicity** means that something is **indivisible** and **uninterruptible** **within a defined context**. It will fully complete without anything else occurring in that same context while it's executing.
+📘 Merged into [[Go/Go Concurrency Handbook/2. Data Races, Atomicity and Progress|Data Races, Atomicity and Progress]]
+
+
+**Atomicity** means an operation appears indivisible to the other participants observing it. An atomic operation can run alongside unrelated work.
 
 ---
 
@@ -26,26 +29,16 @@ Even though `i++` looks atomic, it's actually made up of **three operations**:
 3. Store the new value back in `i`
     
 
-While each of these steps might be atomic on its own, **the full `i++` is not necessarily atomic** unless the context guarantees it.
-
-- **In a single-threaded program**: It’s atomic **in that context**.
-    
-- **In a goroutine where `i` isn’t shared**: Still atomic.
-    
-- **In a concurrent context where `i` is shared**: Not atomic — race conditions can happen.
-    
+- With **exclusive ownership**, an ordinary increment is safe because no other goroutine can access the same variable concurrently.
+- With **shared mutable state**, overlapping unordered accesses can cause a data race. Go gives an ordinary increment no atomic read-modify-write guarantee.
+- 🤖 For an independent shared counter, use a typed atomic such as `atomic.Int64.Add(1)`. Keep a compound invariant under one lock acquisition or one owner turn.
 
 ---
 
 ## 🚦 Why Atomicity Matters
 
-- **In concurrent contexts**, atomic operations are **safe by design**.
-    
-- They allow you to build **logically correct programs** without unexpected interference.
-    
-- Atomic operations can also help **optimize performance** in multi-threaded environments.
-    
+A single atomic operation can protect one update. A decision made across several operations can still interleave with another caller. See the [Go memory model](https://go.dev/ref/mem) and [typed atomic operations](https://pkg.go.dev/sync/atomic).
 
 ---
 
-🧠 **Bottom Line**: Atomicity is **always context-dependent**. Without defining the scope, you can't assume an operation is truly atomic.
+🧠 **Bottom Line** · Define which actions must appear indivisible and who can observe them.

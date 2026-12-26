@@ -295,11 +295,11 @@ Pipeline result: 25
 
 ---
 
-## 🛠️ Artifacts
+## 🛠️ Complete Program
 
-Below is the reformatted and expanded code as an artifact, preserving your original examples and adding the new ones.
+This optional program combines the function-value and arithmetic composition examples.
 
-<xaiArtifact artifact_id="ebf5a2d8-4d7c-4382-8713-68c7d75b073d" artifact_version_id="c91b3c42-3036-4755-805b-c5e825d93864" title="functional_programming.go" contentType="text/go">
+```go
 package main
 
 import "fmt"
@@ -363,7 +363,7 @@ func main() {
     result := pipeline(4)
     fmt.Println("Pipeline result:", result.value) // Output: Pipeline result: 25
 }
-</xaiArtifact>
+```
 
 ---
 

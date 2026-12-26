@@ -13,6 +13,8 @@ When a session records new evidence of the learner’s software engineering skil
 
 ## Episode progress
 
+For first-time viewing, practice scheduling and flashcards, follow [[DevOps/AI Prompt - DevOps Study Plan#Recall and hands-on practice|Recall and hands-on practice]].
+
 For Nana progress, resume, and next actions, follow [[DevOps/AI Prompt - DevOps Study Plan|the DevOps study instructions]]. Record viewing, review, and practice in the [[Linux/The Software Developer’s Guide to Linux/Study Log/Study Sessions|shared study log]].
 
 ## Reference numbering
