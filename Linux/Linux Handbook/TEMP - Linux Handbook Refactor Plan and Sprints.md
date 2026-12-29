@@ -1,8 +1,14 @@
 # 🐧 TEMP · Linux Handbook Refactor Plan and Sprints
 
-**Status** · Review pilot available · 14 of 14 canonical topic notes refactored and verified · This temporary note tracks editorial work separately from learning progress.
+**Status** · Sprints 0–10 complete · Pattern C applied · 14 of 14 canonical topic notes refactored and verified · This temporary note tracks editorial work separately from learning progress.
 
 [[Linux/Linux Handbook/0. Linux Handbook|📑 Handbook]] · [[Linux/Linux Handbook/9. Ownership and Permissions - Study Pilot|🔐 Study Pilot]] · [[Linux/Linux Handbook/AI Prompt - Linux Handbook|📘 Maintenance rules]]
+
+## ▶️ GPT-6.2 Sol · Resume instructions
+
+Read this plan, the linked maintenance prompt and applicable vault rules. Sprints 0–10 are complete. Consult the follow-up sprint checks and final verification rows for the handoff. References to earlier sprint numbers inside Sprint 8 identify the source notes.
+
+Use the active note 9 umask lesson for explanation-first CLI examples and the maintenance prompt’s Pattern C for diagrams. Preserve the verified originals in `old/`. After each sprint, verify the edits, update its checklist and status, record evidence and remaining gaps, then continue automatically. Report completion and any unverified checks at the end.
 
 ## 🎯 What the reader needs
 
@@ -30,7 +36,7 @@ Apply the pattern to teaching units. Navigation, references, recap tables and in
 
 ### 🎨 Obsidian layout
 
-Follow vault conventions, the shared general and teaching prompts, [[Linux/AI Prompt - Linux]], [[DevOps/NaNa/AI Prompt - NANA DevOps]] and the handbook prompt. Use the pilot’s headings, meaningful emojis, horizontal rules, blank lines, indentation and diagram layout. Follow [[Linux/Linux Handbook/AI Prompt - Linux Handbook#🎨 Colored Mermaid diagrams|the colored Mermaid rules]] for every diagram. Review previously completed sprints for color and contrast during the final pass. Keep commands and output in separate fenced blocks. Prefix every line inside a drawer with `>`, including empty separators and code fences. Label supplementary material 🤖 at the smallest appropriate unit.
+Follow vault conventions, the shared general and teaching prompts, [[Linux/AI Prompt - Linux]], [[DevOps/NaNa/AI Prompt - NANA DevOps]] and the handbook prompt. Use the pilot’s headings, meaningful emojis, horizontal rules, blank lines, indentation and diagram layout. Follow [[Linux/Linux Handbook/AI Prompt - Linux Handbook#🎨 Colored Mermaid diagrams|the colored Mermaid rules]] for every diagram. Use Pattern C for new diagrams and migrate existing diagrams in Sprint 10. Keep commands and output in separate fenced blocks. Prefix every line inside a drawer with `>`, including empty separators and code fences. Label supplementary material 🤖 at the smallest appropriate unit.
 
 > [!example]- 💡 🤖 A deployment can read settings but cannot replace them
 >
@@ -192,6 +198,77 @@ Work in order. For each note, inventory its teaching sections, map existing cont
 
 ---
 
+## 🔄 Follow-up sprints · Explanation before commands
+
+The original run covered 114 teaching sections across 14 notes. Keep the completed checks and archived originals. Continue from the active notes. The updated 🎭 umask section in [[9. Ownership and Permissions]] is the model for CLI placement. Preserve good explanations and insert commands where the reader understands their purpose.
+
+### Sprint 8 · Fix the ten confirmed command-first openings
+
+For each item below, introduce a concrete goal and the obstacle when useful. Explain new terms and the expected effect before the first command. Keep the essential CLI visible beside the relevant explanation. Separate command and output, decode unfamiliar arguments and fields, then verify the change or interpret the observation. Use illustrative output when a real environment is unavailable. Keep extra experiments in drawers.
+
+- [x] Sprint 1 · [[8. Users, Groups, and sudo]] → Groups and Membership.
+- [x] Sprint 2 · [[1. The Shell and How Commands Run]] → Getting Help.
+- [x] Sprint 2 · [[2. Files and Directories]] → Looking Around and Moving · Creating, Copying, Moving, Deleting.
+- [x] Sprint 2 · [[3. Editing Files with Vim]] → Open, Save, and Quit. Explain the active mode before showing keys.
+- [x] Sprint 3 · [[6. Environment Variables and Shell Startup]] → Setting Variables with export · Viewing Variables.
+- [x] Sprint 4 · [[10. Processes and Signals]] → Inspecting Processes.
+- [x] Sprint 4 · [[11. systemd, Services, and Timers]] → Start, Stop, Restart, Reload. Explain service impact before each operation.
+- [x] Sprint 5 · [[15. Ports, Sockets, and DNS]] → Reading ss.
+- [x] Verify all ten openings in closed view. Record changed sections and checks here.
+
+**Sprint 8 verification** · Complete
+
+- Reworked ten visible sections across eight notes: 1 (1), 2 (2), 3 (1), 6 (2), 8 (1), 10 (1), 11 (1), 15 (1). Goals, terms and expected effects now precede the relevant commands. Separate illustrative outputs, operation-specific verification and mode/service impact are visible.
+- Checked all ten closed explanations, retained their existing examples, book drawers, predictions and practice, and passed Bash syntax checks for the eight notes. Scratch Bash tests covered GNU help, file creation/copy/move/removal, Vim save and environment inheritance. Process listing worked. Socket inspection was initially blocked by the sandbox netlink restriction. A subsequent isolated loopback fixture passed listener and established-socket queries. Group changes and service operations require a disposable administrative VM and were reviewed without executing them.
+- Verified all 17 recorded archive checksums. No learning status changed.
+
+### Sprint 9 · Review the other 104 sections across Sprints 1–6
+
+- [x] Review the remaining sections in the eight notes above, plus notes 4, 9, 14, 16, 17 and 23. Include subsections and mid-section commands. A prose opening alone cannot establish that the concept is explained before use.
+- [x] For each teaching unit ask whether a beginner can understand the goal, the problem, the rule and the expected result before reading the relevant command. Repair gaps only. Preserve clear prose and avoid adding artificial commands to conceptual topics.
+- [x] Check that essential examples are visible, silent changes have a verification step and real output is distinguished from illustrative output. Test safe examples in isolation. Record reviewed, changed and retained counts by note. Reconcile all 114 sections including Sprint 8.
+- [x] Recheck links, callouts, code fences and archived originals. Carry forward any untested VM or live-runtime exercises separately.
+
+**Sprint 9 verification** · Complete
+
+Reviewed the other 104 teaching sections, including subsections and mid-section operations. Adjusted 49 sections and retained 55. Together with Sprint 8 this accounts for all 114 sections.
+
+| Note | Total teaching sections | Sprint 8 changed | Sprint 9 reviewed | Sprint 9 changed | Sprint 9 retained |
+|---|---:|---:|---:|---:|---:|
+| 1 | 7 | 1 | 6 | 1 | 5 |
+| 2 | 9 | 2 | 7 | 2 | 5 |
+| 3 | 8 | 1 | 7 | 4 | 3 |
+| 4 | 7 | 0 | 7 | 7 | 0 |
+| 6 | 8 | 2 | 6 | 3 | 3 |
+| 8 | 8 | 1 | 7 | 4 | 3 |
+| 9 | 9 | 0 | 9 | 4 | 5 |
+| 10 | 9 | 1 | 8 | 4 | 4 |
+| 11 | 11 | 1 | 10 | 8 | 2 |
+| 14 | 9 | 0 | 9 | 3 | 6 |
+| 15 | 8 | 1 | 7 | 1 | 6 |
+| 16 | 8 | 0 | 8 | 5 | 3 |
+| 17 | 6 | 0 | 6 | 2 | 4 |
+| 23 | 7 | 0 | 7 | 1 | 6 |
+| **Total** | **114** | **10** | **104** | **49** | **55** |
+
+- Kept essential operations visible with goals, prerequisite explanations, argument decoding, expected observations and verification steps. Retained all headings, example and book drawers, independent predictions and practice sections. No new study-source status or progress change.
+- Checked all 114 sections, 114 source detail drawers, 229 independent prediction answers, 150 Bash fences and active topic wikilinks and heading targets. All existing References endings were preserved. Cross-checked 277 printed/PDF citation endpoints in the three local editions (273 printed numbers detected automatically; four chapter-opening pages checked against chapter text). Existing book-detail citations and earlier sprint passage checks remain in place.
+- Scratch tests passed for find, grep, output replacement/append, separate stream descriptors, hard/symbolic links and deletion, chmod and umask, sourced environment, PATH lookup, process inspection and TERM. Earlier privileged account exercises, live systemd and container runtime exercises and disposable SSH/UFW exercises remain unrun. Netlink inspection was initially restricted in the sandbox. A subsequent isolated fixture passed socket, local route, interface and ICMP checks.
+- Verified all 17 recorded archive checksums again. The active notes retain their canonical filenames and the pilot remains available.
+
+### Sprint 10 · Mermaid styling · Pattern C · Minimal colored borders
+
+- [x] Record Pattern C in the maintenance prompt with transparent fills, muted 1 px borders and theme-controlled text.
+- [x] Apply the selected style across all 44 active diagrams, retaining meaningful labels. Verify light and dark rendering, then inspect representative diagrams in Obsidian. Record any unchecked views. Leave the archives untouched.
+
+**Sprint 10 verification** · Complete
+
+- Updated 44 diagrams across the index and all 14 active topic notes. The 38 flowcharts and one state diagram use transparent fills, muted semantic borders at 1 px and theme-controlled text/arrows. The five sequence diagrams use theme default participant and alternate-block styling with the prior tinted background groups removed. Every participant, message, branch condition and note remains in order. All content outside the Mermaid fences matches the Sprint 9 files byte for byte.
+- Rendered all 44 diagrams in both Obsidian default themes (88 successful renders) with Obsidian 1.16.2's bundled Pele 1.13.0 renderer and app stylesheet. Computed styles confirmed transparent fills and 1 px strokes for the semantic palette. The minimum theme text contrast against the primary background was 6.69:1 in light mode and 8.13:1 in dark mode.
+- Inspected representative flowcharts, the Vim state diagram and the SSH sequence diagram in desktop Obsidian using a separate scratch vault. Notes 1, 3, 9 and 16 passed in Reading View and Live Preview in both themes (16 view/theme combinations). Screenshots confirmed the diagram labels and borders were legible. Example, book-detail and prediction drawers in note 1 opened and collapsed in both views with content visible when expanded.
+- Rechecked all 114 teaching sections, 228 worked examples, 114 detail drawers, 229 prediction answers, 150 Bash fences and active topic local heading links. The 14 index and README topic destinations still resolve. All 17 recorded archive checksums match. The Study Pilot and learning checkpoint are preserved.
+- Remaining runtime verification gaps are the two privileged identity exercises, three live systemd/container runtime exercises and three disposable SSH/UFW exercises recorded in Sprints 1, 4 and 6. No live system configuration change was made during the follow-up sprints.
+
 ### Sprint 0 evidence
 
 The 14 active topic files and the SDGL README map match the tracked baseline. The untracked Study Pilot and this plan were present before implementation. The archive directory was empty. Existing study and source statuses are the baseline for preservation.
@@ -337,12 +414,12 @@ The later sprints retain the sources listed in their notes as starting points. V
 
 ## ✅ Definition of done for each sprint
 
-- [ ] **Closed view** · A returning beginner can explain the purpose, read the syntax and predict the result without opening a drawer.
-- [ ] **Expanded view** · Each teaching section has 2–4 explained examples, a sourced deep dive and 2–3 predictions with independent answers. Count by section so a strong section cannot hide a missing one.
-- [ ] **Reasoning** · Every surprising result identifies the exact decision, the evidence used and why another outcome was possible under different conditions.
-- [ ] **Practice** · Verify safe exercises in isolation as the intended user. Record untested prerequisites or environment-specific results honestly.
-- [ ] **Archive** · Confirm each refactored topic has a verified pre-edit copy in `old/` and that the active note retains its original path.
-- [ ] **Preservation** · Review the diff for lost material, broken links, duplicate sections, privacy, formatting and accidental study-status changes.
+- [x] **Closed view** · A returning beginner can explain the purpose, read the syntax and predict the result without opening a drawer.
+- [x] **Expanded view** · Each teaching section has 2–4 explained examples, a sourced deep dive and 2–3 predictions with independent answers. Count by section so a strong section cannot hide a missing one.
+- [x] **Reasoning** · Every surprising result identifies the exact decision, the evidence used and why another outcome was possible under different conditions.
+- [x] **Practice** · Verify safe exercises in isolation as the intended user. Record untested prerequisites or environment-specific results honestly.
+- [x] **Archive** · Confirm each refactored topic has a verified pre-edit copy in `old/` and that the active note retains its original path.
+- [x] **Preservation** · Review the diff for lost material, broken links, duplicate sections, privacy, formatting and accidental study-status changes.
 
 | Sprint | Notes checked | Sections covered / total | Practice and rendering checks | Gaps or next step |
 |---|---|---|---|---|
@@ -354,3 +431,8 @@ The later sprints retain the sources listed in their notes as starting points. V
 | 5 | 2 complete, 2 originals verified | 17 / 17 | 6 exercises passed · 7 diagrams rendered in light and dark | Desktop Obsidian views tracked in Sprint 7 |
 | 6 | 3 complete, 3 originals verified | 21 / 21 | 6 exercise checks passed · 9 diagrams rendered in light and dark | 3 disposable-VM exercises unrun |
 | 7 | 14 active notes and 14 originals verified | 114 / 114 | 44 diagrams rendered in light and dark · 4 representative notes checked in both Obsidian views | VM and live-runtime exercise gaps recorded in Sprints 1, 4 and 6 |
+| 8 | 8 active notes · 17 archive checksums verified | 10 / 10 | Safe scratch CLI checks passed · loopback socket check passed on subsequent isolated run | Administrative group/service operations reviewed without applying live changes |
+| 9 | 14 active notes · 17 archive checksums verified | 104 / 104 (49 changed, 55 retained) | 150 Bash fences · 277 citation endpoints · scratch CLI and loopback checks | Earlier VM and live-runtime exercise gaps retained |
+| 10 | Index and 14 active topic notes · 17 archive checksums verified | 44 / 44 diagrams | 88 renders · 16 desktop view/theme checks · 6 drawer interaction checks | Prior runtime exercise gaps carried forward; editorial and rendering work complete |
+
+**Final verification** · Sprints 0–10 complete. All 114 canonical teaching sections have been reviewed in the follow-up pass (59 changed, 55 retained). All 44 active diagrams now follow Pattern C. The original source-status rows, progress map, pilot and recorded archives are intact.

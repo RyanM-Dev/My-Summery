@@ -12,21 +12,31 @@ When a session records new evidence of the learner’s software engineering skil
 
 ---
 
+## 💡 Teach unfamiliar concepts through a problem
+
+When a definition alone would leave a beginner wondering why a concept exists, open the visible explanation with a concrete goal. Show what goes wrong with the familiar approach, then introduce the concept in plain language. Walk through one change and show exactly why the outcome changes. Keep the essential example visible. Put optional variations and uncommon exceptions in drawers.
+
+**💻 Explain first, then show the CLI.** Preserve the story’s teaching order when adding commands. Establish the problem, define each new concept in plain language and explain what the reader expects to happen before showing the command that uses it. For example, show Monday’s file and the limits of a one-time `chmod` fix before introducing `umask`. Define the mask before displaying its value. Explain why `027` works before setting it. When a task uses the terminal, keep the essential commands and their output visible at the step where they matter. Show the initial state, make one change and verify it. Use separate Bash and text fences. Explain unfamiliar flags and output fields, point to the exact value that changed and connect it to the reader’s goal. State assumptions such as a fresh file or a specific shell. For silent commands, show the follow-up check. Keep extended experiments in optional drawers.
+
+For example, introduce `umask` through a nightly report. Monday’s `chmod` fixes one file. Tuesday’s new file brings the problem back. Explain how the job’s mask prevents unwanted permissions at creation, then trace the owner, group and others from the requested mode to the actual result. Choose a natural scenario for each topic and vary the opening wording.
+
+---
+
 ## 🎨 Colored Mermaid diagrams
 
-Use meaningful colors in every Mermaid diagram. Keep labels and branch names understandable without color. Use blue for inputs and steps, amber for checks, green for success and red for failures. Include only relevant roles.
+**Pattern C · Minimal colored borders.** Use transparent node fills, muted 1 px outlines and theme-controlled text and arrows. Blue marks steps, amber marks checks, green marks success and red marks failure. Keep labels meaningful without color.
 
-For flowcharts, define classes inside each block and assign them to the matching nodes. Use supported styling for other diagram types, such as shaded regions in sequence diagrams. Verify rendering and contrast in light and dark Obsidian themes.
+Use the classes below for flowcharts. For other diagram types, use supported outline styling and retain theme defaults where individual borders cannot be styled. Check legibility in both light and dark Obsidian themes.
 
 ```mermaid
 flowchart TD
     A["Read request"] --> B{"Selected permission set includes r?"}
     B -->|Yes| C["Read check passes"]
     B -->|No| D["Read check fails"]
-    classDef step fill:#DBEAFE,stroke:#2563EB,color:#172554
-    classDef check fill:#FEF3C7,stroke:#B45309,color:#451A03
-    classDef allowed fill:#DCFCE7,stroke:#15803D,color:#052E16
-    classDef denied fill:#FEE2E2,stroke:#B91C1C,color:#450A0A
+    classDef step fill:transparent,stroke:#7893AE,stroke-width:1px
+    classDef check fill:transparent,stroke:#B09B70,stroke-width:1px
+    classDef allowed fill:transparent,stroke:#739E83,stroke-width:1px
+    classDef denied fill:transparent,stroke:#B48086,stroke-width:1px
     class A step
     class B check
     class C allowed
