@@ -167,20 +167,20 @@ mindmap
 
 📘 All of this, merged and ordered, is in the [[Linux/Linux Handbook/0. Linux Handbook|Linux Handbook]].
 
-| Area | What you know | From |
-|---|---|---|
-| 🐚 Command line | REPL, how the shell evaluates and finds a command, POSIX, paths, navigation, `man` | SDGL Ch.1 · Nana eps 10–11 |
-| ⚙️ Processes | PID and PPID, EUID, environment, working directory, signals, `trap`, `kill`, `lsof`, inheritance, PID 1 in containers | SDGL Ch.2 |
-| 🧩 systemd | init, units, `systemctl`, start vs. enable, `journalctl`, your own service, overrides, timers | SDGL Ch.3 · [[DevOps/NaNa/Linux/8. systemd and Services\|systemd note]] |
-| ✂️ Streams | stdin, stdout, stderr, pipes, `grep`, `less`, `>`, `>>`, `2>&1` | [[DevOps/NaNa/Linux/1. Linux Pipes, `grep`, `less`, and Output Redirection\|Pipes note]] |
-| ✏️ Vim | Modes, movement, editing, search and replace | [[DevOps/NaNa/Linux/2. Vim Cheat Sheet\|Vim note]] |
-| 🌱 Environment | `export`, `~/.bashrc`, `source`, `PATH` | [[DevOps/NaNa/Linux/3. Environment Variables\|Env vars note]] |
-| 👥 Users and groups | `/etc/passwd`, `useradd`, `usermod`, groups, `su` vs. `sudo` | [[DevOps/NaNa/Linux/4. Users and Groups\|Users note]] |
-| 🔐 Permissions | `ls -l`, `chmod` symbolic and octal, `chown`, `umask`, special bits | [[DevOps/NaNa/Linux/5. Ownership and Permissions\|Permissions note]] |
-| 🌐 Networking | IP, CIDR, gateway, NAT, ports, sockets, firewall, port forwarding, DNS | [[DevOps/NaNa/Linux/6. Networking Fundamentals\|Networking note]] |
-| 🖥️ Server setup | No root logins, an admin with `sudo`, one user per service, SSH key login | [[DevOps/NaNa/Linux/7. Server Configuration\|Server note]] |
-| 🛡️ Server hardening | Reading an audit by severity, how `sshd` reads its config, keys only and no root, `StrictModes` and key file permissions, fail2ban, attack surface, why Docker bypasses `ufw`, auditing exposed ports | [[DevOps/Server Administration/1. Server Audit Lab\|Audit]] · [[DevOps/Server Administration/2. SSH Hardening and Brute Force\|SSH Hardening]] · [[DevOps/Server Administration/3. Firewalls and Docker Port Publishing\|Firewalls]] |
-| 🐳 Beyond Linux | Docker and Compose, Git, Jenkins, Nexus and Gitea | Nana modules 3–8 |
+| Area | What you know | From | Handbook |
+|---|---|---|---|
+| 🐚 Command line | REPL, how the shell evaluates and finds a command, POSIX, paths, navigation, `man` | SDGL Ch.1 · Nana eps 10–11 | [[Linux/Linux Handbook/1. The Shell and How Commands Run\|1. The Shell and How Commands Run]] · [[Linux/Linux Handbook/2. Files and Directories\|2. Files and Directories]] |
+| ⚙️ Processes | PID and PPID, EUID, environment, working directory, signals, `trap`, `kill`, `lsof`, inheritance, PID 1 in containers | SDGL Ch.2 | [[Linux/Linux Handbook/10. Processes and Signals\|10. Processes and Signals]] |
+| 🧩 systemd | init, units, `systemctl`, start vs. enable, `journalctl`, your own service, overrides, timers | SDGL Ch.3 · [[DevOps/NaNa/Linux/8. systemd and Services\|systemd note]] | [[Linux/Linux Handbook/11. systemd, Services, and Timers\|11. systemd, Services, and Timers]] |
+| ✂️ Streams | stdin, stdout, stderr, pipes, `grep`, `less`, `>`, `>>`, `2>&1` | [[DevOps/NaNa/Linux/1. Linux Pipes, `grep`, `less`, and Output Redirection\|Pipes note]] | [[Linux/Linux Handbook/4. Streams, Pipes, and Redirection\|4. Streams, Pipes, and Redirection]] |
+| ✏️ Vim | Modes, movement, editing, search and replace | [[DevOps/NaNa/Linux/2. Vim Cheat Sheet\|Vim note]] | [[Linux/Linux Handbook/3. Editing Files with Vim\|3. Editing Files with Vim]] |
+| 🌱 Environment | `export`, `~/.bashrc`, `source`, `PATH` | [[DevOps/NaNa/Linux/3. Environment Variables\|Env vars note]] | [[Linux/Linux Handbook/6. Environment Variables and Shell Startup\|6. Environment Variables and Shell Startup]] |
+| 👥 Users and groups | `/etc/passwd`, `useradd`, `usermod`, groups, `su` vs. `sudo` | [[DevOps/NaNa/Linux/4. Users and Groups\|Users note]] | [[Linux/Linux Handbook/8. Users, Groups, and sudo\|8. Users, Groups, and sudo]] |
+| 🔐 Permissions | `ls -l`, `chmod` symbolic and octal, `chown`, `umask`, special bits | [[DevOps/NaNa/Linux/5. Ownership and Permissions\|Permissions note]] | [[Linux/Linux Handbook/9. Ownership and Permissions\|9. Ownership and Permissions]] |
+| 🌐 Networking | IP, CIDR, gateway, NAT, ports, sockets, firewall, port forwarding, DNS | [[DevOps/NaNa/Linux/6. Networking Fundamentals\|Networking note]] | [[Linux/Linux Handbook/14. IP Addressing and Routing\|14. IP Addressing and Routing]] · [[Linux/Linux Handbook/15. Ports, Sockets, and DNS\|15. Ports, Sockets, and DNS]] · [[Linux/Linux Handbook/17. Firewalls and Network Exposure\|17. Firewalls and Network Exposure]] |
+| 🖥️ Server setup | No root logins, an admin with `sudo`, one user per service, SSH key login | [[DevOps/NaNa/Linux/7. Server Configuration\|Server note]] | [[Linux/Linux Handbook/8. Users, Groups, and sudo\|8. Users, Groups, and sudo]] · [[Linux/Linux Handbook/16. SSH Keys and Hardening\|16. SSH Keys and Hardening]] |
+| 🛡️ Server hardening | Reading an audit by severity, how `sshd` reads its config, keys only and no root, `StrictModes` and key file permissions, fail2ban, attack surface, how Docker-published paths interact with `ufw`, auditing exposed ports | [[DevOps/Server Administration/1. Server Audit Lab\|Audit]] · [[DevOps/Server Administration/2. SSH Hardening and Brute Force\|SSH Hardening]] · [[DevOps/Server Administration/3. Firewalls and Docker Port Publishing\|Firewalls]] | [[Linux/Linux Handbook/16. SSH Keys and Hardening\|16. SSH Keys and Hardening]] · [[Linux/Linux Handbook/17. Firewalls and Network Exposure\|17. Firewalls and Network Exposure]] · [[Linux/Linux Handbook/23. Auditing a Server\|23. Auditing a Server]] |
+| 🐳 Beyond Linux | Docker and Compose, Git, Jenkins, Nexus and Gitea | Nana modules 3–8 | — |
 
 **🟡 You know a little:**
 
@@ -430,6 +430,8 @@ Questions you asked about the book's text. Each one goes into the chapter note (
 Questions that came up while reading, to answer in a later session or chapter.
 
 - 🔁 Nana ep. 126 re-check after the 2026-12-03 recall. When a PostgreSQL Pod is replaced, what stays stable for the API and what changes behind the Service? Which resources supply the database hostname, password, and data files, and what does a StatefulSet manage?
+
+- 🔁 Re-check after the 2026-12-29 recall. After kubelet notices a Pod assigned to its node, which component starts the containers? What symbolic `chmod` gives the owner read/write access, the group read access and everyone else no access?
 
 - 🔁 Re-check at next recall: which setting makes a leading-space command skip history? What does `!mkdir` expand to? (Answered in session 5; you were unsure.)
 

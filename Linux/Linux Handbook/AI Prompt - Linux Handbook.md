@@ -12,11 +12,34 @@ When a session records new evidence of the learner’s software engineering skil
 
 ---
 
+## 🎨 Colored Mermaid diagrams
+
+Use meaningful colors in every Mermaid diagram. Keep labels and branch names understandable without color. Use blue for inputs and steps, amber for checks, green for success and red for failures. Include only relevant roles.
+
+For flowcharts, define classes inside each block and assign them to the matching nodes. Use supported styling for other diagram types, such as shaded regions in sequence diagrams. Verify rendering and contrast in light and dark Obsidian themes.
+
+```mermaid
+flowchart TD
+    A["Read request"] --> B{"Selected permission set includes r?"}
+    B -->|Yes| C["Read check passes"]
+    B -->|No| D["Read check fails"]
+    classDef step fill:#DBEAFE,stroke:#2563EB,color:#172554
+    classDef check fill:#FEF3C7,stroke:#B45309,color:#451A03
+    classDef allowed fill:#DCFCE7,stroke:#15803D,color:#052E16
+    classDef denied fill:#FEE2E2,stroke:#B91C1C,color:#450A0A
+    class A step
+    class B check
+    class C allowed
+    class D denied
+```
+
+---
+
 ## 🎯 What the Handbook Is
 
 - 📘 **The one place to learn and review Linux.** Course and book notes stay where they are as records of each source. The Handbook is the merged, cleaned-up version.
 
-- ✅ **Only studied concepts get content.** A topic the learner hasn't studied yet stays in the index as 📖 *planned*, with no note and no content.
+- ✅ **Studied concepts define the active curriculum.** A topic awaiting study stays in the index as 📖 *planned*. Mark supplementary examples, detail and exercises 🤖 and keep their study status tied to learner confirmation.
 
 - 🧭 **Beginner → advanced.** The order is fixed in [[Linux/Linux Handbook/0. Linux Handbook|the index]]. Every note builds only on the notes before it.
 
@@ -62,6 +85,32 @@ Where a concept goes when it's unclear:
 
 ---
 
+## 🧱 Teaching Section Standard
+
+Use the approved teaching depth and layout in [[Linux/Linux Handbook/9. Ownership and Permissions - Study Pilot|the Study Pilot]]. Apply the current color rules to its diagram patterns. Apply this pattern to each teaching section. Navigation, recap tables, References and interview review stand on their own.
+
+1. 📖 **Teach the concept in the visible section.** Assume the learner could have forgotten the topic. Use a short concrete setup to explain the need, the rule Linux applies and the outcome. Walk through identity, lookup, selection, enforcement and output in the order relevant to the operation. Define unfamiliar jargon at first use. Decode unfamiliar flags, arguments, symbols, separators, paths, numeric values and relevant result fields. Explain how changing one condition changes the result. The section must be understandable with every drawer closed.
+
+2. 💡 **Two to four worked DevOps examples.** Use closed `> [!example]- 💡 Real-World Examples 🤖` drawers. Show the actor, starting conditions, operation, expected result and reason. Include a realistic success and a failure or diagnostic variation. Use fictional infrastructure and label simulated output. Keep worked examples readable without executing anything.
+
+3. 📚 **One substantial optional book detail.** Use `> [!info]- 📚 Book Detail 🤖 · Descriptive Title`. Paraphrase a verified passage from the relevant local edition. Explain a piece of the mechanism with annotated output, a calculation, a comparison or a worked trace. Change one condition and follow the new result to a DevOps decision. Cite printed pages with PDF page offsets in the drawer and References. For gaps, say what the book supports and cite the official manual or label the supplemental case. Keep skipped SDGL readings outside the active curriculum.
+
+4. 🧪 **Two or three predictions.** Keep each question visible and give it an immediate and independent `> [!answer]- 📋 Reveal the Answer` drawer. Explain the decision and why it yields the observed result. Mix output, diagnosis and changes to a condition. Keep the existing interview questions in their own review section.
+
+5. 🔨 **Visible starter and at least two closed practice drawers per note.** Use task-oriented titles and progress toward diagnosis. Set prerequisites, context and expected behavior. Make the task independently verifiable. Include output, reasoning and scoped cleanup as needed. Use a disposable VM for privileged exercises and live configuration changes, and use temporary paths, scratch namespaces or loopback fixtures where appropriate.
+
+Use Obsidian-native callouts. Prefix every line in each drawer with `>`, including empty separators and code fences. Use meaningful emojis, generous vertical spacing, correct indentation and separate fenced command and output blocks. Preserve useful headings, links, diagrams, Q&A and quick-reference sections. Mark supplemental paragraphs, drawers and exercises 🤖 at the smallest appropriate unit.
+
+### ✅ Review before publication
+
+- Read visible text with drawers closed as a returning beginner. Check that the actual decision, evidence and outcome connect without an assumed intermediate step.
+- Count examples, detail drawers and independent answer drawers per teaching section. Check each cited passage and page in its actual edition. Keep studied, planned and optional status based on the study record.
+- Verify representative runnable commands in isolation. Record any privileges, service, network or VM prerequisites that prevented a run. Show placeholders as substitutions and keep Bash fences syntactically valid.
+- Check every local heading link, reference, table, command fence, callout and diagram. Verify labels and meaning in light and dark themes. Review representative closed and expanded drawers separately in Obsidian Reading View and Live Preview where available. Record actual desktop checks separately from Markdown or Mermaid rendering checks.
+- During a refactor, archive each original before its first edit with `old/{N}. {Title} - Original.md`, verify the bytes and record the checksum. Reuse an identical verified archive or choose a unique suffix for a different existing copy. Keep the original active path. Keep the archive, pilot and temporary tracker out of the active curriculum and progress counts.
+
+---
+
 ## 📝 Note Template
 
 **Filename:** `{N}. {Title}.md`, using the titles in the table above.
@@ -76,7 +125,7 @@ Where a concept goes when it's unclear:
 > [!toc]- 📑 Contents
 > ...
 
-...merged sections, beginner → advanced...
+...teaching sections using the visible explanation, optional examples and depth, and predictions...
 
 ### 🧪 Interview Q&A
 ## 🔨 Hands-On Practice
@@ -126,7 +175,7 @@ Every note ends with this table. It lists **every** source for the note's concep
 
 - 🔒 **The vault is public.** Keep `SERVER_IP`, `example.com` and `example.net` placeholders. Never add real addresses, hostnames or secrets.
 
-- 📏 **Size:** usually 250–450 lines, counting the blank lines the spacing rules add. If a note grows past ~600 lines, split a section into a clearly named sub-note (`{N}a. …`) rather than renumbering.
+- 📏 **Size:** keep the closed view easy to scan. Use drawers for useful depth and preserve the canonical note and its anchors. Split only when independent navigation helps and update the affected links.
 
 - 🔗 **Source notes keep a pointer** to the Handbook note they were merged into (a `📘 Merged into` line under their header).
 
@@ -148,12 +197,12 @@ Every note ends with this table. It lists **every** source for the note's concep
 
 4. 📚 **Update the References table:** add the source, or change its status to ✅ studied.
 
-5. 🧭 **Update [[Linux/Linux Handbook/0. Linux Handbook|the index]]:** the note's status, its "Merged from" sources, and the **Last updated** line.
+5. 🧭 **Update [[Linux/Linux Handbook/0. Linux Handbook|the index]]:** the note's status, its "Merged from" sources, and the **Latest study merge** line.
 
 6. 🗺️ **Update the [[Linux/The Software Developer’s Guide to Linux/README|SDGL README]] map:** turn the matching 🟡 or 📖 marks into ✅.
 
 7. 📘 **Add the pointer** in the new source note: `📘 Merged into [[Linux/Linux Handbook/{N}. {Title}|{N}. {Title}]]`.
 
-8. ✅ **Check:** every link resolves, Mermaid blocks render, and ⬅️ ➡️ navigation is correct on the neighbors of a newly created note.
+8. ✅ **Check:** follow the teaching review above. Verify local and incoming links, diagram rendering, status and ⬅️ ➡️ neighbors.
 
 Output only finished Markdown in the notes, without a preamble or a change report.

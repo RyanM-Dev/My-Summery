@@ -6,6 +6,15 @@ Add the most recent sessions at the top. Record time in minutes or hours and min
 
 ## Sessions
 
+### 2026-12-29 — Kubernetes and Linux recall
+
+- **Time spent:** Not reported
+- **Source and section:** Nana 126–128 and Linux file permissions · [[DevOps/DevOps Flashcards|review cards]]
+- **Independent recall:** Named kubectl and used `ls -l` to check ownership and permissions.
+- **Review again:** Identified kubelet but omitted the runtime. Named StatefulSet for PostgreSQL storage and omitted the PV/PVC. Used separate symbolic clauses and additive permissions when asked to set exact permissions.
+- **Retry:** Named the container runtime and recalled comma-separated symbolic assignments with `=`. Exact `rw`, `r` and empty values still need review. Named StatefulSet again for storage. Learner reports numeric modes are new material.
+- **Next:** Read SDGL Ch. 6, printed pp. 79–80 (PDF 110–111), on editor selection before Nana 129.
+
 ### 2026-12-24 — Kubernetes recall
 
 - **Time spent** — Not reported

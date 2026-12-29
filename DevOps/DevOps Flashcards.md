@@ -6,13 +6,13 @@ Review with [[DevOps/AI Prompt - DevOps Flashcard Review|the flashcard review pr
 
 | Card | Box | Due |
 |---|---|---|
-| Inspect owner, group and mode | 1 | 2026-12-08 |
-| Set mode 640 | 1 | 2026-12-08 |
+| Inspect owner, group and mode | 2 | 2027-01-01 |
+| Set exact permissions symbolically | 1 | 2026-12-30 |
 | Change owner and group | 1 | 2026-12-08 |
 | Traverse parent directories | 1 | 2026-12-08 |
-| kubectl client | 1 | 2026-12-25 |
-| Pod startup | 1 | 2026-12-25 |
-| PostgreSQL storage | 1 | 2026-12-25 |
+| kubectl client | 2 | 2027-01-01 |
+| Pod startup | 1 | 2026-12-30 |
+| PostgreSQL storage | 1 | 2026-12-30 |
 | DaemonSet placement | 1 | 2026-12-25 |
 
 ## Cards
@@ -44,10 +44,10 @@ Review with [[DevOps/AI Prompt - DevOps Flashcard Review|the flashcard review pr
 > [!answer]- Show answer
 > Run `ls -l app.conf`. Read the owner and group columns and the three permission triplets. Use `id <service-user>` to check the account’s groups.
 
-**A config already belongs to the right owner and group. How do you give the owner read/write access, the group read access, and everyone else no access?**
+**A config already belongs to the right owner and group. How do you use symbolic `chmod` to give the owner read/write access, the group read access, and everyone else no access?**
 
 > [!answer]- Show answer
-> Run `chmod 640 app.conf`. Verify that `ls -l app.conf` shows `-rw-r-----` for a regular file.
+> Run `chmod u=rw,g=r,o= app.conf`. Verify that `ls -l app.conf` shows `-rw-r-----` for a regular file.
 
 **The mode is correct, but the file belongs to the wrong service account. Which command changes its owner and group?**
 

@@ -8,11 +8,11 @@
 
 ## 📊 Progress
 
-**Overall:** <progress value="36" max="517"></progress> `36 / 517 pages · 7%`
+**Overall:** <progress value="41" max="517"></progress> `41 / 517 pages · 8%`
 
 **📍 Chapter 1 reading checkpoint:** "From data warehouse to data lake" (p. 9)
 
-**📍 Current reading:** Ch.3, Data Models and Query Languages, through printed p. 68 (PDF p. 92). Resume on p. 69 (PDF p. 93) in the N+1 example. Chapter 2 reference is available; recall answers are pending and deferred. Chapter 1’s remaining reading and recall are deferred.
+**📍 Current reading:** Ch.3, Data Models and Query Languages, through paragraph 2 of printed p. 74 (PDF p. 98). Resume at paragraph 3 on OLTP and analytical workloads. Chapter 2 reference is available; recall answers are pending and deferred. Chapter 1’s remaining reading and recall are deferred.
 
 **🎤 Presenting:** Ch.1 (tentative)
 
@@ -20,14 +20,16 @@
 
 ## 📖 Current Chapter: Ch.3 Data Models and Query Languages
 
-<progress value="4" max="44"></progress> `4 / 44 pages · 9%`
+<progress value="9" max="44"></progress> `9 / 44 pages · 20%`
 
 - [x] Chapter opening (pp. 65–66)
 - [ ] Relational Versus Document Models (pp. 67–84)
     - [x] Section opening (p. 67)
     - [x] The Object-Relational Mismatch and ORM discussion through p. 68
-    - [ ] Finish The Object-Relational Mismatch (pp. 69–71)
-    - [ ] Normalization, Denormalization, and Joins through When to Use Which Model (pp. 72–84)
+    - [x] Finished The Object-Relational Mismatch (pp. 69–71)
+    - [x] Normalization, Denormalization, and Joins through paragraph 2 of p. 74 (pp. 72–73 complete)
+    - [ ] Finish Normalization, Denormalization, and Joins from paragraph 3 of p. 74 through the timeline case study on p. 75
+    - [ ] Many-to-One and Many-to-Many Relationships through When to Use Which Model (pp. 75–84)
 - [ ] Graph-Like Data Models (pp. 84–101)
 - [ ] Event Sourcing and CQRS (pp. 101–105)
 - [ ] DataFrames, Matrices, and Arrays (pp. 105–107)
@@ -80,7 +82,7 @@ Page numbers are the book's **printed** pages; add 24 for the PDF page. Counts e
 |---|---|---|---|---|---|
 | 1 | Trade-Offs in Data Systems Architecture | 1–26 | <progress value="8" max="26"></progress> 8/26 | [[01 - Trade-Offs in Data Systems Architecture\|📝]] | 🎤 |
 | 2 | Defining Nonfunctional Requirements | 33–56 | <progress value="24" max="24"></progress> 24/24 | [[02 - Defining Nonfunctional Requirements\|📝]] | |
-| 3 | Data Models and Query Languages | 65–108 | <progress value="4" max="44"></progress> 4/44 | | |
+| 3 | Data Models and Query Languages | 65–108 | <progress value="9" max="44"></progress> 9/44 | | |
 | 4 | Storage and Retrieval | 115–151 | <progress value="0" max="37"></progress> 0/37 | | |
 | 5 | Encoding and Evolution | 161–193 | <progress value="0" max="33"></progress> 0/33 | | |
 | 6 | Replication | 197–244 | <progress value="0" max="48"></progress> 0/48 | | |
@@ -112,6 +114,7 @@ Page numbers are the book's **printed** pages; add 24 for the PDF page. Counts e
 | 10 | Date not reported | Personal reading reached the beginning of printed p. 52; pp. 49–51 are complete. The sitting and duration were not reported. | Read Principles for Scalability on printed p. 52 (PDF p. 76). |
 | 11 | 2026-12-19 | Personal reading pp. 52–56: finished scalability, maintainability, and summary. Ch.2 reading complete; duration not reported. | Chapter reference saved: [[02 - Defining Nonfunctional Requirements]]. Answer the three Ch.2 explain-back questions later and update the reference. |
 | 12 | 2026-12-25 | DDIA 2nd ed. personal reading pp. 65–68 through the start of the N+1 example. Ch.2 explain-back was deferred; its reference has since been saved. | Continue The Object-Relational Mismatch on pp. 69–71 (PDF 93–95). |
+| 13 | 2026-12-26 | DDIA 2nd ed. personal reading pp. 69–73 and the first two paragraphs of p. 74. Finished The Object-Relational Mismatch and started Normalization, Denormalization, and Joins. | Resume at paragraph 3 of p. 74 and read through the timeline case study on p. 75 (PDF pp. 98–99). |
 
 ---
 
